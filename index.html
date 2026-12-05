@@ -208,7 +208,7 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
       <label class="lbl">Duración del ciclo (días)<input class="in" id="cyLen" type="number" min="20" max="45"></label>
       <label class="lbl">Días de periodo<input class="in" id="cyPlen" type="number" min="2" max="10"></label>
     </div>
-    <p class="note">Con 2 o más periodos registrados se usa tu promedio real. Las predicciones son orientativas y no sirven como método anticonceptivo.</p>
+    <p class="note">Con 2 o más periodos registrados se usa tu promedio real. Las fechas son estimadas.</p>
   </div>
 </section>
 
@@ -347,41 +347,76 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
     <div class="fuel"><div class="lbl" style="text-align:left">Qué está usando tu cuerpo como energía: <b id="fuelTxt" style="color:var(--ink)"></b></div><div class="tr"><i id="fuelDot"></i></div><div class="lg"><span>Glucosa</span><span>Mixto</span><span>Grasa / cetonas</span></div></div>
   </div>
   <div class="card rise" style="--i:1"><h3>Lo que pasa en tu cuerpo</h3><div id="fStages"></div>
-    <p class="note">Ayunos de más de 24 h: hazlos con el visto bueno de tu médico, con agua y electrolitos. Detente si sientes mareo fuerte, palpitaciones o debilidad.</p></div>
+    <p class="note">❤️ Por tu presión: ayunos de más de 24 h solo con el visto bueno de tu médico, sobre todo si tomas medicamento. Toma agua, levántate despacio para evitar mareos y detente si sientes mareo fuerte, palpitaciones, dolor de cabeza intenso o visión borrosa.</p></div>
   <div class="card hist rise" style="--i:2"><h3>Mis ayunos</h3><div id="fHist"></div></div>
 </section>
 
-<!-- ================= AGUA ================= -->
+<!-- ================= BIENESTAR ================= -->
 <style>
-.wcard{background:radial-gradient(circle at 50% 36%,#fff 0 30%,#f7e6ec 31% 58%,#efd2dc);color:#2a1820;box-shadow:inset 0 1px 0 #fff,var(--sh)}
-.wcard .lbl{color:#6b4451}
+.wcard{background:radial-gradient(circle at 50% 36%,#fff 0 30%,#f4eef1 31% 58%,#e9dfe4);color:#17171a;box-shadow:inset 0 1px 0 #fff,var(--sh)}
+.wcard .lbl{color:#5b5560}
 .glass{width:min(240px,70%);aspect-ratio:220/280;margin:0 auto;display:block;overflow:visible}
 .ic1{animation:bob 3.2s ease-in-out infinite}.ic2{animation:bob 2.6s ease-in-out infinite .4s}.ic3{animation:bob 3.6s ease-in-out infinite .9s}
 @keyframes bob{50%{transform:translateY(3px)}}
+.bt{display:none}.bt.on{display:block;animation:sec .4s var(--ease)}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px;border-radius:14px;background:#17171a;color:#fff;font-size:13px;box-shadow:inset 0 1px 0 #ffffff14,0 6px 12px -6px #000;transition:transform .12s}
+.qa button:active{transform:scale(.94)}.qa span{font-size:24px}
+.tl{position:relative;margin-top:12px;padding-left:22px}
+.tl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(#ff4f9b,#6b6b75)}
+.tl .st{position:relative;padding:8px 0 10px}
+.tl .st::before{content:'';position:absolute;left:-19px;top:13px;width:10px;height:10px;border-radius:50%;background:#18181b;box-shadow:0 0 0 2px #ff4f9b}
+.tl .st b{font-family:var(--f-t);font-style:italic;font-size:19px;color:var(--rose);margin-right:8px}
+.tl .st p{margin:2px 0 0;font-size:14px;color:#cfcfd6}
+.tip2{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.tip2:last-child{border:0}
+.tip2 .e{font-size:24px;flex:none;width:32px;text-align:center}.tip2 p{margin:2px 0 0;font-size:14px;color:#cfcfd6}
+.foods{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.foods span{background:#17171a;border-radius:10px;padding:6px 10px;font-size:13.5px}
+.foods.bad span{background:#2c1a22;color:#ffc2d9}
+.meal{border-radius:16px;background:#17171a;padding:12px 14px;margin-top:10px}
+.meal h4{margin:0 0 6px;font-family:var(--f-t);font-style:italic;text-transform:uppercase;font-size:18px;color:var(--rose)}
+.meal ul{margin:0;padding-left:18px;font-size:14px;color:#ddd}
+.bp{border-radius:18px;padding:16px;text-align:center;margin-top:12px}
+.bp .num{font-size:58px}
+.alert{border-radius:16px;padding:12px 14px;margin-top:12px;font-size:14px;background:#3a1622;color:#ffd0de;box-shadow:inset 0 0 0 1px #ff4f9b55}
+.mini7{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:10px}.mini7 div{flex:1;text-align:center}.mini7 i{display:block;border-radius:6px;background:linear-gradient(180deg,#ff6fae,#e9157a);transition:height .8s var(--ease)}.mini7 i.lo{background:#3a3a42}
+.qual{display:flex;gap:6px;margin-top:8px}.qual button{flex:1;font-size:26px;border-radius:14px;background:#17171a;min-height:52px}.qual button.on{background:#3a2731;box-shadow:0 0 0 2px #ff4f9b}
 </style>
-<section id="agua">
-  <div class="sec-h"><div><h2>Mi agua</h2><p>Hidratación que se nota en tu piel y energía</p></div><a class="btn gh sm" href="#inicio">Volver</a></div>
-  <div class="card wcard rise" style="text-align:center">
-    <svg class="glass" viewBox="0 -10 220 285" id="glass"></svg>
-    <div class="num" id="wTxt" style="font-size:48px;margin-top:6px"></div>
-    <div class="lbl" id="wSub"></div>
-    <div class="row" style="justify-content:center;margin-top:16px">
-      <button class="btn" data-act="w+" data-v="250">+250 ml</button>
-      <button class="btn" data-act="w+" data-v="500">+500 ml</button>
-      <button class="btn dk" data-act="wUndo">Deshacer</button>
+<section id="bienestar">
+  <div class="sec-h"><div><h2>Mi bienestar</h2><p>Hidratación, nutrición, sueño y presión</p></div></div>
+  <div class="tabs" id="bTabs"></div>
+
+  <div class="bt" id="bt_agua">
+    <div class="card wcard rise" style="text-align:center">
+      <svg class="glass" viewBox="0 -10 220 285" id="glass"></svg>
+      <div class="num" id="wTxt" style="font-size:52px;margin-top:6px"></div>
+      <div class="lbl" id="wSub"></div>
+      <div class="qa">
+        <button data-act="w+" data-v="250"><span>🥛</span>Vaso<br>250</button>
+        <button data-act="w+" data-v="500"><span>🍶</span>Botella<br>500</button>
+        <button data-act="w+" data-v="750"><span>🧴</span>Termo<br>750</button>
+        <button data-act="wUndo"><span>↩️</span>Quitar<br>último</button>
+      </div>
+    </div>
+    <div class="card rise" style="--i:1"><div class="row sb"><h3>Hoy</h3><span class="lbl" id="wPace"></span></div><div id="wLog"></div>
+      <div class="lbl" style="margin-top:14px">Últimos 7 días</div><div class="mini7" id="w7"></div></div>
+    <div class="card rise" style="--i:2"><h3>Tips de hidratación</h3><div id="wTips"></div></div>
+    <div class="card rise" style="--i:3">
+      <h3>Recordatorios</h3>
+      <div class="g2" style="margin-top:10px">
+        <label class="lbl">Meta diaria (ml)<input class="in" id="wGoal" type="number" step="100"></label>
+        <label class="lbl">Avisarme cada<select class="in" id="wEvery"><option value="0">Apagado</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option></select></label>
+        <label class="lbl">Desde (hora)<input class="in" id="wFrom" type="number" min="0" max="23"></label>
+        <label class="lbl">Hasta (hora)<input class="in" id="wTo" type="number" min="0" max="23"></label>
+      </div>
+      <button class="btn gh w" style="margin-top:12px" data-act="notif">Activar notificaciones</button>
     </div>
   </div>
-  <div class="card rise" style="--i:1">
-    <h3>Recordatorios</h3>
-    <div class="g2" style="margin-top:10px">
-      <label class="lbl">Meta diaria (ml)<input class="in" id="wGoal" type="number" step="100"></label>
-      <label class="lbl">Avisarme cada<select class="in" id="wEvery"><option value="0">Apagado</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option></select></label>
-      <label class="lbl">Desde (hora)<input class="in" id="wFrom" type="number" min="0" max="23"></label>
-      <label class="lbl">Hasta (hora)<input class="in" id="wTo" type="number" min="0" max="23"></label>
-    </div>
-    <button class="btn gh w" style="margin-top:12px" data-act="notif">Activar notificaciones</button>
-  </div>
+
+  <div class="bt" id="bt_nut"></div>
+  <div class="bt" id="bt_sue"></div>
+  <div class="bt" id="bt_pre"></div>
 </section>
+
 
 <!-- ============ MÚSICA ============ -->
 <style>
@@ -471,8 +506,8 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
 
 <!-- ================= NAVEGACIÓN, CAPAS ================= -->
 <style>
-nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto;background:#1a171bf0;backdrop-filter:blur(18px);border-radius:24px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px;z-index:5;box-shadow:inset 0 1px 0 #ffffff12,0 16px 34px -10px #000}
-nav a{color:var(--mut);text-decoration:none;font-size:12px;font-family:var(--f-t);font-weight:600;font-style:italic;text-transform:uppercase;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:18px;transition:color .25s,background .25s}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto;background:#1a171bf0;backdrop-filter:blur(18px);border-radius:24px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:5px;z-index:5;box-shadow:inset 0 1px 0 #ffffff12,0 16px 34px -10px #000}
+nav a{color:var(--mut);text-decoration:none;font-size:10.5px;font-family:var(--f-t);font-weight:600;font-style:italic;text-transform:uppercase;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:18px;transition:color .25s,background .25s}
 nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 nav a.on{color:var(--ink);background:linear-gradient(180deg,#3a2731,#2a2026)}nav a.on svg{transform:translateY(-1px) scale(1.08);color:var(--rose)}
 .mp{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));background:#262027f2;backdrop-filter:blur(16px);border-radius:20px;display:none;align-items:center;gap:10px;padding:8px 6px 10px 8px;z-index:5;max-width:680px;margin:0 auto;box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px -8px #000;overflow:hidden;cursor:pointer}
@@ -543,12 +578,12 @@ const R={};
 /* efecto táctil en botones */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.chip,.tile,.nbtn,.tbtn,.sym button,.keys button,.ex,.d');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),i=document.createElement('span');i.className='rip';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(i);setTimeout(()=>i.remove(),600)},{passive:true});
 /* navegación */
-const IC={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',ciclo:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',agenda:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',entreno:'<path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/>',ayuno:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',musica:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'};
-const NAMES={inicio:'Inicio',ciclo:'Ciclo',agenda:'Agenda',entreno:'Rutinas',ayuno:'Ayuno',musica:'Música'};
-const ROUTES=['inicio','perfil','ciclo','agenda','entreno','ayuno','agua','musica'];
+const IC={inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',ciclo:'<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',agenda:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',entreno:'<path d="M4 9v6M8 7v10M16 7v10M20 9v6M8 12h8"/>',ayuno:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',bienestar:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11h2l1-2 1.5 4 1-2H16"/>',musica:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'};
+const NAMES={inicio:'Inicio',ciclo:'Ciclo',agenda:'Agenda',entreno:'Rutinas',ayuno:'Ayuno',bienestar:'Salud',musica:'Música'};
+const ROUTES=['inicio','perfil','ciclo','agenda','entreno','ayuno','bienestar','musica'];
 $('nav').innerHTML=Object.keys(IC).map(k=>`<a href="#${k}" data-k="${k}"><svg viewBox="0 0 24 24">${IC[k]}</svg>${NAMES[k]}</a>`).join('');
-const route=()=>{const h=location.hash.slice(1);return ROUTES.includes(h)?h:'inicio'};
-const go=()=>{const k=route();document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===k));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k||(k==='perfil'||k==='agua')&&a.dataset.k==='inicio'));R[k]&&R[k]();scrollTo({top:0,behavior:'instant'});R.mini&&R.mini()};
+const route=()=>{const h=location.hash.slice(1);return h==='agua'?'bienestar':ROUTES.includes(h)?h:'inicio'};
+const go=()=>{const k=route();document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on',s.id===k));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k||k==='perfil'&&a.dataset.k==='inicio'));R[k]&&R[k]();scrollTo({top:0,behavior:'instant'});R.mini&&R.mini()};
 addEventListener('hashchange',go);
 /* saludo */
 const FR=['Hoy tu cuerpo te va a dar las gracias. Vamos con todo 💗','Disciplina hoy, orgullo mañana. Aquí estoy contigo.','Un vaso de agua, una buena canción y a brillar.','No tiene que ser perfecto, tiene que ser hoy.','Eres más fuerte que tus excusas, amiga.','Respira, sonríe y da el primer salto.','Tu constancia es tu superpoder.'];
@@ -706,7 +741,7 @@ const PHI={
  Menstrual:{e:'🩸',c:'#d98ea4',t:'Fase menstrual',h:'Estrógeno y progesterona están en su punto más bajo y el útero se renueva.',en:'Energía baja a media',tr:'Cuerda suave, movilidad, glúteo con peso ligero y plancha. Baja una serie si lo necesitas.',nu:'Hierro (frijol, espinaca, carne roja), magnesio (chocolate 70%) y bebidas tibias.'},
  Folicular:{e:'🌱',c:'#b9cbb7',t:'Fase folicular',h:'El estrógeno sube día a día: mejora el ánimo, la recuperación y la sensibilidad a la insulina.',en:'Energía en ascenso',tr:'Buen momento para subir cargas en hip thrust y sentadilla, y para HIIT con cuerda.',nu:'Proteína en cada comida y carbohidratos complejos (avena, papa, arroz).'},
  Ovulación:{e:'🌸',c:'#f5d6df',t:'Ovulación',h:'Pico de estrógeno y de LH: es tu momento de máxima fuerza y confianza.',en:'Energía máxima',tr:'Intenta récords con buena técnica. Calienta bien: los ligamentos están algo más laxos.',nu:'Fibra, frutas rojas y mucha agua.'},
- Lútea:{e:'🌙',c:'#a88bb0',t:'Fase lútea',h:'Sube la progesterona: aumenta la temperatura (≈0.3 °C) y el gasto de energía; al final puede aparecer el SPM.',en:'Energía media, baja al final',tr:'Fuerza moderada, cardio estable y más descanso entre series.',nu:'Magnesio, vitamina B6, menos sal y cafeína para la hinchazón. Es normal tener más hambre.'}};
+ Lútea:{e:'🌙',c:'#a88bb0',t:'Fase lútea',h:'Sube la progesterona: aumenta la temperatura (≈0.3 °C) y el gasto de energía; al final puede aparecer el SPM y algo de retención de líquido, que puede subir un poco tu presión.',en:'Energía media, baja al final',tr:'Fuerza moderada, cardio estable y más descanso entre series.',nu:'Magnesio, vitamina B6, menos sal y cafeína para la hinchazón. Es normal tener más hambre.'}};
 const SYM={
  flujo:[['Manchado','🟤'],['Ligero','💧'],['Medio','💦'],['Abundante','🌊']],
  animo:[['Feliz','😊'],['Con energía','⚡'],['Tranquila','😌'],['Romántica','💗'],['Sensible','🥺'],['Irritable','😤'],['Ansiosa','😟'],['Cansada','😴']],
@@ -722,8 +757,8 @@ const EXP={
  'Náuseas':['Las prostaglandinas también afectan al estómago.','Jengibre, comidas pequeñas y frecuentes.'],
  'Insomnio':['La progesterona sube tu temperatura corporal en la fase lútea.','Cuarto fresco, rutina de sueño fija y menos pantallas de noche.'],
  'Mucho apetito':['Tu metabolismo sube ligeramente en la fase lútea (≈100–300 kcal).','Prioriza proteína y fibra: te llenan más.'],
- 'Flujo transparente':['Un flujo elástico, como clara de huevo, indica estrógeno alto: estás en tus días fértiles.','Anótalo: ayuda a que tus predicciones sean más precisas.'],
- 'Libido alta':['El pico de estrógeno y testosterona cerca de la ovulación aumenta el deseo.','Es una señal natural de tu fase fértil.'],
+ 'Flujo transparente':['Un flujo elástico, como clara de huevo, indica estrógeno alto: estás cerca de tu ovulación.','Anótalo: ayuda a ubicar tu fase con más precisión.'],
+ 'Libido alta':['El pico de estrógeno y testosterona cerca de la ovulación aumenta el deseo.','Es una señal natural de tu fase de ovulación.'],
  'Sensible':['La caída de hormonas al final de la fase lútea afecta la serotonina.','Sé amable contigo: descanso, música y movimiento suave.'],
  'Irritable':['Es típico del SPM por la bajada de progesterona y estrógeno.','Cardio corto (cuerda 5 min) libera tensión; respira 4–4–6.'],
  'Ansiosa':['Los cambios hormonales influyen en los neurotransmisores del ánimo.','Respiración lenta, caminar al aire libre y reducir cafeína.'],
@@ -735,7 +770,7 @@ const cyc=()=>{const st=[...S.cy.starts].sort();if(!st.length)return null;let le
   const last=pd(st[st.length-1]),day=diff(new Date(),last)+1,next=add(last,len),ov=add(next,-14);return{st,len,last,day,next,ov,ph:phaseOf(day,len)}};
 const phaseOf=(day,len)=>{const ov=len-14;day=((day-1)%len+len)%len+1;return day<=S.cy.plen?'Menstrual':day<ov-1?'Folicular':day<=ov+1?'Ovulación':'Lútea'};
 const isPer=k=>{const L=S.cy.logs[k];if(L&&L.flujo&&L.flujo.length&&L.flujo[0]!=='Manchado')return 1;for(const s of S.cy.starts){const g=diff(pd(k),pd(s));if(g>=0&&g<S.cy.plen)return 1}return 0};
-const cyMark=k=>{if(isPer(k))return'per';const c=cyc();if(!c)return'';const d=pd(k);for(let n=0;n<4;n++){const nx=add(c.next,c.len*n),ov=add(nx,-14),g=diff(d,nx),gv=diff(d,ov);if(g>=0&&g<S.cy.plen&&diff(d,new Date())>=0)return'pred';if(gv===0)return'ov';if(gv>=-5&&gv<=1)return'fer'}return''};
+const cyMark=k=>{if(isPer(k))return'per';const c=cyc();if(!c)return'';const d=pd(k);for(let n=0;n<4;n++){const nx=add(c.next,c.len*n),ov=add(nx,-14),g=diff(d,nx),gv=diff(d,ov);if(g>=0&&g<S.cy.plen&&diff(d,new Date())>=0)return'pred';if(gv===0)return'ov'}return''};
 const wheel=()=>{const c=cyc(),L=c?c.len:S.cy.len,day=c?Math.min(c.day,L):0,r=82,C=100;let seg='';
   for(let i=1;i<=L;i++){const a0=(i-1)/L*2*Math.PI-Math.PI/2+.02,a1=i/L*2*Math.PI-Math.PI/2-.02,ph=phaseOf(i,L),col=PHI[ph].c,on=i===day;
     seg+=`<path d="M${(C+r*Math.cos(a0)).toFixed(2)} ${(C+r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(C+r*Math.cos(a1)).toFixed(2)} ${(C+r*Math.sin(a1)).toFixed(2)}" stroke="${col}" stroke-width="${on?18:12}" fill="none" opacity="${i<=day?1:.38}" stroke-linecap="butt"/>`}
@@ -764,7 +799,7 @@ R.ciclo=()=>{const c=cyc();wheel();$('cyLen').value=S.cy.len;$('cyPlen').value=S
   symGrid('symFlow','flujo');symGrid('symMood','animo');symGrid('symBody','cuerpo');
   $('symExpl').innerHTML=lastSym&&EXP[lastSym]?`<div class="expl"><h4>${(SYM.cuerpo.concat(SYM.animo,SYM.flujo).find(x=>x[0]===lastSym)||['',''])[1]} ${lastSym}</h4><p><b>Por qué pasa:</b> ${EXP[lastSym][0]}</p><p><b>Qué te ayuda:</b> ${EXP[lastSym][1]}</p></div>`:'';
   const st=[...S.cy.starts].sort(),f=c?add(c.ov,-5):null;
-  $('cyStats').innerHTML=[['🔁 Ciclo promedio',c?c.len+' días':S.cy.len+' días'],['🩸 Periodo',S.cy.plen+' días'],['📅 Próximo periodo',c?`${c.next.getDate()} ${MES[c.next.getMonth()].slice(0,3)}`:'—'],['🌸 Ovulación',c?`${c.ov.getDate()} ${MES[c.ov.getMonth()].slice(0,3)}`:'—'],['💞 Días fértiles',c?`${f.getDate()}–${add(c.ov,1).getDate()} ${MES[c.ov.getMonth()].slice(0,3)}`:'—'],['🗂️ Registrados',st.length+' periodos']].map(([a,b])=>`<div class="kpi"><small>${a}</small><b style="font-size:20px">${b}</b></div>`).join('')};
+  $('cyStats').innerHTML=[['🔁 Ciclo promedio',c?c.len+' días':S.cy.len+' días'],['🩸 Periodo',S.cy.plen+' días'],['📅 Próximo periodo',c?`${c.next.getDate()} ${MES[c.next.getMonth()].slice(0,3)}`:'—'],['🌸 Ovulación',c?`${c.ov.getDate()} ${MES[c.ov.getMonth()].slice(0,3)}`:'—'],['❤️ Presión',S.bp.length?`${S.bp.at(-1).s}/${S.bp.at(-1).d}`:'Sin medir'],['🗂️ Registrados',st.length+' periodos']].map(([a,b])=>`<div class="kpi"><small>${a}</small><b style="font-size:20px">${b}</b></div>`).join('')};
 
 /* ---------- AGENDA ---------- */
 let calM=new Date();calM.setDate(1);
@@ -844,7 +879,7 @@ setInterval(()=>{const now=Date.now(),dt=(now-(W.last||now))/1000;W.last=now;if(
 const wHist=()=>{$('wHist').innerHTML=S.wk.hist.slice(-12).reverse().map(h=>`<div class="it"><span>${esc(h.name)}<br><small class="lbl">${h.date} · ${h.sets} series${h.kg?' · '+h.kg+' kg':''}${h.total?' · '+h.total+' reps':''}</small></span><span style="text-align:right">${fmt(h.sec)}<br><small class="lbl">≈ ${h.kcal} kcal</small></span></div>`).join('')||'<div class="empty">Aquí verás cada rutina que completes.</div>'};
 
 /* ---------- EVALUACIÓN Y PLAN ---------- */
-const CARE=[['rodilla','🦵 Rodillas'],['espalda','🔙 Espalda baja'],['postparto','🤱 Postparto'],['embarazo','🤰 Embarazo']];
+const CARE=[['presion','❤️ Presión algo alta'],['preecl','🤰 Tuve preeclampsia'],['rodilla','🦵 Rodillas'],['espalda','🔙 Espalda baja']];
 const SES={G:{n:'Glúteos',e:'🍑',x:['hip','rdl','puente','patada','lateral','plancha']},P:{n:'Piernas',e:'🦵',x:['goblet','rdl','zancada','sentadilla','lateral','crunch']},
  B:{n:'Brazos y core',e:'💪',x:['remo','press','curl','crunch','plancha','escalador']},C:{n:'Cardio con cuerda',e:'🔥',x:['cuerda','rodillas','escalador','cuerda','crunch','plancha']},
  F:{n:'Cuerpo completo',e:'✨',x:['goblet','hip','remo','press','cuerda','plancha']},S:{n:'Suave y movilidad',e:'🧘‍♀️',x:['puente','lateral','plancha','cuerda']}};
@@ -852,10 +887,10 @@ const TPL={gluteo:{3:'GPG',4:'GCPG',5:'GCPBG',6:'GCPBGC'},grasa:{3:'FCF',4:'FCGC
 const DAYS={3:[1,3,5],4:[1,2,4,6],5:[1,2,3,5,6],6:[1,2,3,4,5,6]};
 const GOALN={gluteo:'tonificar glúteos y piernas',grasa:'bajar grasa',fuerza:'ganar fuerza',salud:'salud y energía'};
 const tagc=(v,a,b,rev)=>rev?(v>=b?'g':v>=a?'y':'r'):(v<a?'g':v<b?'y':'r');
-const mkPlan=e=>{const care=e.care||[],gentle=care.includes('embarazo')||care.includes('postparto');const tpl=gentle?'S'.repeat(+e.days).slice(0,Math.min(+e.days,4)):TPL[e.goal][e.days];
+const mkPlan=e=>{const care=e.care||[],gentle=false,bp=care.includes('presion')||care.includes('preecl');const tpl=gentle?'S'.repeat(+e.days).slice(0,Math.min(+e.days,4)):TPL[e.goal][e.days];
   const dd=gentle?DAYS[Math.min(+e.days,4)]||DAYS[3]:DAYS[e.days],nx={20:3,30:4,45:5,60:6}[e.min]||4,lv=+e.lvl,days={};
   [...tpl].forEach((k,i)=>{let x=SES[k].x.slice(0,nx).map(id=>{if(care.includes('rodilla')&&(id==='zancada'||id==='rodillas'))id='puente';if(care.includes('rodilla')&&id==='cuerda')id='escalador';if(care.includes('espalda')&&(id==='rdl'||id==='crunch'))id=id==='rdl'?'puente':'plancha';return id});
-    x=[...new Set(x)].map(id=>{const b=BASE.find(z=>z.id===id);return{id,sets:gentle?2:[3,3,4][lv],amt:b.type==='time'?(gentle?20:[30,45,60][lv]):(gentle?10:[12,12,10][lv])}});days[dd[i]]={n:SES[k].n,e:SES[k].e,x}});
+    x=[...new Set(x)].map(id=>{const b=BASE.find(z=>z.id===id);return{id,sets:bp?3:[3,3,4][lv],amt:b.type==='time'?(bp?[30,40,45][lv]:[30,45,60][lv]):(bp?[15,15,12][lv]:[12,12,10][lv])}});days[dd[i]]={n:SES[k].n,e:SES[k].e,x}});
   return{days,created:dk(new Date()),goal:e.goal}};
 const verdict=e=>{const h=e.h/100,imc=e.kg/(h*h),icc=e.hi?e.wa/e.hi:0,ica=e.wa?e.wa/e.h:0,tmb=10*e.kg+6.25*e.h-5*e.age-161,fac={3:1.375,4:1.46,5:1.55,6:1.64}[e.days]*({20:.97,30:1,45:1.03,60:1.06}[e.min]||1),get=tmb*fac;
   const kcalT=Math.round((e.goal==='grasa'?Math.max(tmb*1.05,get*.8):e.goal==='gluteo'?(imc>=25?get*.9:get):e.goal==='fuerza'?get*1.05:get)/10)*10,pr=Math.round(e.kg*({grasa:1.8,gluteo:1.8,fuerza:2,salud:1.4}[e.goal])),wat=Math.round((e.kg*35+500)/100)*100;
@@ -873,7 +908,8 @@ const verdict=e=>{const h=e.h/100,imc=e.kg/(h*h),icc=e.hi?e.wa/e.hi:0,ica=e.wa?e
   if(c)par.push(`Estás en ${PHI[c.ph].t.toLowerCase()} ${PHI[c.ph].e}: ${PHI[c.ph].tr}`);
   if(care.includes('rodilla'))par.push('Cuidé tus rodillas: cambié saltos y zancadas por puente de glúteo y escaladores.');
   if(care.includes('espalda'))par.push('Cuidé tu espalda baja: cambié peso muerto y crunch por puente y plancha. Mantén el abdomen firme.');
-  if(care.includes('embarazo')||care.includes('postparto'))par.push('<b>Importante:</b> en embarazo o postparto el ejercicio debe aprobarlo tu médico. Te dejé solo un plan suave de baja intensidad.');
+  if(care.includes('presion')||care.includes('preecl'))par.push(`<b>Tu corazón es la prioridad.</b> ${care.includes('preecl')?'Haber tenido preeclampsia en dos embarazos aumenta el riesgo de presión alta con los años, ':''}${care.includes('presion')?'y tu presión ya está algo elevada. ':''}Por eso tu plan combina <b>150 min de cardio moderado por semana</b> (la cuerda a ritmo cómodo cuenta) con fuerza de <b>12–15 repeticiones y peso moderado</b>. Regla de oro: <b>exhala al hacer fuerza y nunca aguantes la respiración</b>. Evita esfuerzos al máximo. Sigue un plan bajo en sal (menos de 1,500 mg de sodio) y mide tu presión 2–3 veces por semana en Bienestar.`);
+  if((care.includes('presion')||care.includes('preecl'))&&S.fa.goal>24)par.push('Con tu presión, consulta a tu médico antes de ayunos de más de 24 h, sobre todo si tomas algún medicamento.');
   par.push('Con constancia notarás más firmeza en 4–6 semanas y cambios visibles a las 8–12. Repite esta evaluación cada 4 semanas para medir tu progreso.');
   return{imc,icc,ica,tmb,get,kcalT,pr,wat,imcT,par}};
 const evRender=()=>{const e=S.ev;if(!e){$('evOut').innerHTML='';return}const v=verdict(e),p=S.plan,td=new Date().getDay();
@@ -889,7 +925,7 @@ const evRender=()=>{const e=S.ev;if(!e){$('evOut').innerHTML='';return}const v=v
    <p class="note">El plan aparece en tu Agenda y en Rutinas cada día que te toca.</p></div>
    <div class="card rise" style="--i:2"><h3>Mi progreso</h3>${chart}</div>`};
 R.perfil=()=>{const e=S.ev||{};$('pName').value=S.name;$('pKg').value=S.kg;$('eAge').value=e.age||'';$('eH').value=e.h||'';$('eWa').value=e.wa||'';$('eHi').value=e.hi||'';$('eGoal').value=e.goal||'gluteo';$('eLvl').value=e.lvl??0;$('eDays').value=e.days||4;$('eMin').value=e.min||30;
-  const cr=e.care||[];$('eCare').innerHTML=CARE.map(([k,n])=>`<button class="chip ${cr.includes(k)?'on':''}" data-act="care" data-k="${k}">${n}</button>`).join('');evRender()};
+  const cr=e.care||['presion','preecl'];if(!e.age)$('eAge').value=S.hl.age;$('eCare').innerHTML=CARE.map(([k,n])=>`<button class="chip ${cr.includes(k)?'on':''}" data-act="care" data-k="${k}">${n}</button>`).join('');evRender()};
 let careSel=null;
 
 /* ---------- AYUNO: reloj ---------- */
@@ -960,10 +996,94 @@ R.agua=()=>{const v=wToday(),g=S.wa.goal,pc=Math.min(1,v/g);if(!$('wGrp'))$('gla
   $('wGrp').style.transform=`translateY(${(250-205*pc).toFixed(1)}px)`;$('wIce').style.opacity=pc>.04?1:0;
   $('wTicks').innerHTML=[.25,.5,.75,1].map(t=>{const y=250-205*t;return`<path d="M${xr(y)-12} ${y}H${xr(y)-4}" stroke="rgba(80,95,102,.55)" stroke-width="1.2"/><text x="${xr(y)-14}" y="${y+3.5}" text-anchor="end" font-size="9" fill="rgba(60,72,78,.75)" font-family="Barlow Condensed">${Math.round(g*t/100)/10} L</text>`}).join('');
   $('wTxt').textContent=`${(v/1000).toFixed(2).replace(/0$/,'')} L`;$('wSub').textContent=v>=g?'¡Meta del día cumplida! Tu piel lo agradece 💧':`de ${g/1000} L · te faltan ${g-v} ml (${Math.ceil((g-v)/250)} vasos)`;
-  $('wGoal').value=g;$('wEvery').value=S.wa.every;$('wFrom').value=S.wa.from;$('wTo').value=S.wa.to};
+  wExtra();$('wGoal').value=g;$('wEvery').value=S.wa.every;$('wFrom').value=S.wa.from;$('wTo').value=S.wa.to};
 const notify=t=>{toast(t);beep(740);try{if(Notification.permission==='granted'){const o={body:t,icon:'icon-192.png',badge:'icon-192.png',vibrate:[150,80,150]};navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('Jaquie',o):new Notification('Jaquie',o)):new Notification('Jaquie',o)}}catch(e){}};
 setInterval(()=>{const w=S.wa,h=new Date().getHours();if(!w.last){w.last=Date.now();save();return}if(!+w.every||h<w.from||h>=w.to||wToday()>=w.goal)return;if(Date.now()-(w.last||0)>=w.every*6e4){w.last=Date.now();save();notify(`${S.name}, hora de un vaso de agua 💧 Llevas ${wToday()} ml.`)}},3e4);
 
+
+/* ---------- BIENESTAR: hidratación, nutrición, sueño, presión ---------- */
+S.hl=Object.assign({age:36,kids:3,noPreg:1,presion:1,preecl:1},S.hl||{});
+S.sl=Object.assign({wake:'06:00',bed:'22:30',log:{}},S.sl||{});
+S.bp=S.bp||[];S.wa.times=S.wa.times||{};
+let bTab='agua';
+const BT=[['agua','💧 Hidratación'],['nut','🥗 Nutrición'],['sue','😴 Sueño'],['pre','❤️ Presión']];
+const hm2m=s=>{const[a,b]=(s||'0:0').split(':').map(Number);return a*60+b},m2hm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),x=m%60;return`${h%12||12}:${pad(x)} ${h<12?'a.m.':'p.m.'}`};
+const bpCat=(s,d)=>s>180||d>120?['Crisis: busca atención médica YA','r','#ff3b5c']:s>=140||d>=90?['Hipertensión grado 2','r','#ff4f6d']:s>=130||d>=80?['Hipertensión grado 1','y','#ffb347']:s>=120?['Elevada','y','#ffd27a']:['Normal','g','#7fdcaa'];
+R.bienestar=()=>{if(location.hash==='#agua')bTab='agua';$('bTabs').innerHTML=BT.map(([k,n])=>`<button class="chip ${bTab===k?'on':''}" data-act="bTab" data-k="${k}">${n}</button>`).join('');
+  BT.forEach(([k])=>$('bt_'+k).classList.toggle('on',k===bTab));({agua:R.agua,nut:nutR,sue:sueR,pre:preR})[bTab]()};
+/* hidratación: complementos */
+const wExtra=()=>{const k=dk(new Date()),l=S.wa.log[k]||[],t=S.wa.times[k]||[],v=wToday(),g=S.wa.goal,h=new Date().getHours()+new Date().getMinutes()/60,exp=Math.max(0,Math.min(1,(h-S.wa.from)/(S.wa.to-S.wa.from)))*g;
+  $('wPace').textContent=v>=exp?'✅ vas al día':`⏳ deberías llevar ~${Math.round(exp/50)*50} ml`;
+  $('wLog').innerHTML=l.length?l.map((ml,i)=>`<div class="srow"><span>${ml>=750?'🧴':ml>=500?'🍶':'🥛'} ${t[i]||''}</span><b>${ml} ml</b></div>`).reverse().join(''):'<div class="empty">Aún no registras agua hoy. ¡Empieza con un vaso al despertar!</div>';
+  const days=Array.from({length:7},(_,i)=>add(new Date(),i-6)),vs=days.map(d=>(S.wa.log[dk(d)]||[]).reduce((a,b)=>a+b,0)),mx=Math.max(g,...vs);
+  $('w7').innerHTML=vs.map((x,i)=>`<div><i class="${x<g?'lo':''}" style="height:${Math.max(4,x/mx*70)}px"></i><small class="lbl">${'DLMMJVS'[days[i].getDay()]}</small></div>`).join('');
+  const T=[['🌅','Un vaso grande al despertar','Llevas horas sin tomar agua; arranca el día hidratada.'],['❤️','Agua y presión arterial','Estar bien hidratada ayuda a tu circulación. Evita bebidas azucaradas, energizantes y el exceso de café, que pueden subir la presión.'],
+   ['⏳','Durante el ayuno','Agua, té sin azúcar o agua con limón. Si sientes mareo o dolor de cabeza, toma agua y, si persiste, rompe el ayuno. Consulta a tu médico antes de usar sales o electrolitos con sodio, por tu presión.'],
+   ['🏋️‍♀️','Al entrenar','Un vaso 30 min antes y sorbos durante la rutina; con cuerda sudas más: suma 500 ml ese día.'],['🌙','Fase lútea','Puedes retener líquido: tomar agua (no menos) y bajar la sal ayuda a deshincharte.'],['🍉','También se come','Pepino, sandía, melón, naranja y caldo casero sin cubito suman hidratación.']];
+  $('wTips').innerHTML=T.map(([e,t,p])=>`<div class="tip2"><span class="e">${e}</span><div><b>${t}</b><p>${p}</p></div></div>`).join('')};
+/* nutrición */
+const nutR=()=>{const v=S.ev?verdict(S.ev):null,win=Math.max(0,24-S.fa.goal),wk=hm2m(S.sl.wake),c=cyc();
+  const st=wk+Math.max(4,Math.min(6,(16-win)+4))*60,en=st+win*60,mid=st+Math.round(win*60*.5);
+  const sch=win>=4?[[st,'🍳 Rompe el ayuno','Proteína + verdura + grasa buena. Ej: huevos con aguacate y güisquil.'],[mid,'🍽️ Comida principal','Plato completo (mira el plato abajo).'],[en-45,'🥗 Última comida','Ligera y temprano: te ayuda a dormir mejor.'],[en,'🔒 Cierra tu ventana','Desde aquí solo agua, té o café sin azúcar.']]
+    :[[wk,'⏳ Día de ayuno extendido','Tu meta actual es de '+S.fa.goal+' h. Agua y descanso; nada de entreno intenso.']];
+  $('bt_nut').innerHTML=`
+  <div class="card rise"><h3>Tu día de comidas</h3><p class="note" style="margin-top:4px">Calculado con tu ayuno ${S.fa.goal}:${win} y tu hora de despertar (${m2hm(wk)}).</p>
+   <div class="tl">${sch.map(([m,t,p])=>`<div class="st"><b>${m2hm(m)}</b>${t}<p>${p}</p></div>`).join('')}</div>
+   ${v?`<div class="g3" style="margin-top:8px"><div class="kpi"><small>Calorías</small><b>${v.kcalT}</b></div><div class="kpi"><small>Proteína</small><b>${v.pr} g</b></div><div class="kpi"><small>Sodio máx.</small><b>1,500</b><small>mg/día</small></div></div>`:`<a class="btn gh w" style="margin-top:10px" href="#perfil">Ver mis calorías y proteína →</a>`}</div>
+  <div class="card rise" style="--i:1"><h3>Tu plato ideal</h3>
+   <div class="row" style="flex-wrap:nowrap;gap:16px;margin-top:10px"><svg viewBox="0 0 120 120" style="width:130px;flex:none"><circle cx="60" cy="60" r="58" fill="#f4f4f6"/><circle cx="60" cy="60" r="50" fill="#e9e9ee"/><path d="M60 60V10A50 50 0 0 0 60 110Z" fill="#7fdcaa"/><path d="M60 60V10A50 50 0 0 1 110 60Z" fill="#ff7fb4"/><path d="M60 60H110A50 50 0 0 1 60 110Z" fill="#ffd27a"/><text x="36" y="64" font-size="9" text-anchor="middle" fill="#17171a" font-family="Barlow Condensed" font-weight="700">VERDURAS</text><text x="82" y="44" font-size="9" text-anchor="middle" fill="#17171a" font-family="Barlow Condensed" font-weight="700">PROTEÍNA</text><text x="82" y="84" font-size="8" text-anchor="middle" fill="#17171a" font-family="Barlow Condensed" font-weight="700">CARBO</text></svg>
+   <div style="font-size:14px;color:#ddd"><p style="margin:0 0 6px"><b style="color:#7fdcaa">½ verduras</b> de colores</p><p style="margin:0 0 6px"><b style="color:#ff7fb4">¼ proteína</b>: pollo, pescado, huevo, frijol</p><p style="margin:0 0 6px"><b style="color:#ffd27a">¼ carbohidrato</b>: tortilla, papa, arroz, avena</p><p style="margin:0">+ 1 porción de grasa buena: aguacate, nueces, aceite de oliva</p></div></div></div>
+  <div class="card rise" style="--i:2"><h3>Cuida tu presión (plan DASH)</h3>
+   <div class="tip2"><span class="e">🧂</span><div><b>Menos sal, más sabor</b><p>Meta: menos de 1,500 mg de sodio al día. Cocina con limón, ajo, cebolla, culantro, chile y especias en vez de cubitos o consomé en polvo.</p></div></div>
+   <div class="tip2"><span class="e">🍌</span><div><b>Más potasio y magnesio</b><p>Ayudan a bajar la presión: banano, aguacate, frijol, papa con cáscara, espinaca, tomate, semillas de calabaza.</p></div></div>
+   <div class="tip2"><span class="e">☕</span><div><b>Cafeína con medida</b><p>Máximo 1–2 tazas al día y antes de las 2 p.m.</p></div></div>
+   <div class="lbl" style="margin-top:12px">Come más</div><div class="foods"><span>🫘 Frijol</span><span>🥑 Aguacate</span><span>🥚 Huevo</span><span>🐟 Pescado</span><span>🍗 Pollo</span><span>🥬 Chipilín y hierbamora</span><span>🥒 Güisquil</span><span>🍌 Banano</span><span>🥣 Avena</span><span>🥛 Yogur natural</span><span>🍠 Camote</span><span>🌰 Nueces</span></div>
+   <div class="lbl" style="margin-top:12px">Evita o reduce</div><div class="foods bad"><span>🌭 Embutidos</span><span>🍜 Sopas instantáneas</span><span>🧂 Cubitos y consomé</span><span>🍟 Frituras y snacks salados</span><span>🥤 Gaseosas y energizantes</span><span>🍷 Alcohol</span><span>🍞 Pan dulce a diario</span></div></div>
+  <div class="card rise" style="--i:3"><h3>Ideas del chef</h3><p class="note" style="margin-top:4px">Fáciles para una mamá de tres: se cocinan para toda la familia.</p>
+   <div class="meal"><h4>🍳 Para romper el ayuno</h4><ul><li>Huevos revueltos con espinaca y tomate + ½ aguacate</li><li>Yogur natural con avena, banano y nueces</li><li>Tortilla de maíz con frijol, queso fresco y pico de gallo</li></ul></div>
+   <div class="meal"><h4>🍽️ Comida principal</h4><ul><li>Pechuga a la plancha con limón y hierbas, arroz integral y ensalada</li><li>Pescado al horno con güisquil y papa con cáscara</li><li>Pepián o jocón casero sin cubito, más verdura que salsa</li></ul></div>
+   <div class="meal"><h4>🥗 Última comida (ligera)</h4><ul><li>Caldo de pollo casero con verduras (sal mínima)</li><li>Ensalada tibia de frijol, camote y espinaca</li><li>Omelette de claras con hierbamora</li></ul></div>
+   <div class="meal"><h4>🍓 Antojos inteligentes</h4><ul><li>2 cuadritos de chocolate oscuro 70 % (magnesio)</li><li>Manzana con crema de maní natural</li><li>Pepino y jícama con limón y chile</li></ul></div></div>
+  ${c?`<div class="card rise" style="--i:4"><h3>${PHI[c.ph].e} En tu ${PHI[c.ph].t.toLowerCase()}</h3><p style="margin:8px 0 0">${PHI[c.ph].nu}</p></div>`:''}`};
+/* sueño */
+let slQ=0;
+const sueR=()=>{const w=hm2m(S.sl.wake),b=hm2m(S.sl.bed),dur=((w-b+1440)%1440)/60;
+  const tl=[[w,'☀️ Despierta','Abre cortinas o sal 10 min a la luz: regula tu reloj interno.'],[b-8*60,'☕ Último café','Después de esta hora, la cafeína sigue en tu cuerpo al acostarte.'],[b-3*60,'🏋️‍♀️ Fin de ejercicio intenso','Entrenar fuerte muy tarde activa tu cuerpo y tu presión.'],[b-3*60+30,'🍽️ Última comida','Cenar ligero y temprano mejora la calidad del sueño.'],[b-60,'📵 Pantallas fuera','La luz del celular frena la melatonina. Deja el teléfono cargando lejos de la cama.'],[b-30,'🛁 Ritual relajante','Ducha tibia, estiramientos suaves, respiración 4-7-8 o leer.'],[b,'😴 A dormir','Cuarto oscuro, fresco (18–21 °C) y en silencio.']];
+  const k=dk(new Date()),L=S.sl.log[k],days=Array.from({length:7},(_,i)=>add(new Date(),i-6)),hs=days.map(d=>(S.sl.log[dk(d)]||{}).h||0),avg=hs.filter(Boolean),av=avg.length?avg.reduce((a,c)=>a+c)/avg.length:0;slQ=L?L.q:slQ;
+  $('bt_sue').innerHTML=`
+  <div class="card rise"><h3>¿Cómo dormiste anoche?</h3>
+   <div class="g2" style="margin-top:8px"><label class="lbl">Horas que dormiste<input class="in" id="slH" type="number" step="0.5" min="0" max="14" value="${L?L.h:''}" placeholder="Ej. 6.5"></label><div><div class="lbl">Calidad</div><div class="qual">${['😫','😕','🙂','😴','🌟'].map((e,i)=>`<button class="${slQ===i+1?'on':''}" data-act="slQ" data-v="${i+1}">${e}</button>`).join('')}</div></div></div>
+   <button class="btn w" style="margin-top:12px" data-act="slSave">Guardar</button>
+   <div class="row sb" style="margin-top:14px"><span class="lbl">Últimos 7 días</span><span class="lbl">Promedio: <b style="color:#fff">${av?av.toFixed(1)+' h':'—'}</b></span></div>
+   <div class="mini7">${hs.map((x,i)=>`<div><i class="${!x||x<7?'lo':''}" style="height:${Math.max(4,x/10*80)}px"></i><small class="lbl">${'DLMMJVS'[days[i].getDay()]}</small></div>`).join('')}</div>
+   ${av&&av<7?`<div class="alert">Estás durmiendo menos de 7 h en promedio. Dormir poco sube la presión arterial y el apetito; prioriza acostarte 30 min antes esta semana.</div>`:''}</div>
+  <div class="card rise" style="--i:1"><h3>Tu horario de sueño</h3>
+   <div class="g2" style="margin-top:8px"><label class="lbl">Me despierto<input class="in" type="time" id="slWake" value="${S.sl.wake}"></label><label class="lbl">Me acuesto<input class="in" type="time" id="slBed" value="${S.sl.bed}"></label></div>
+   <p class="note">Duermes <b style="color:#fff">${dur.toFixed(1)} h</b> ${dur>=7?'✅ ¡bien!':'⚠️ intenta llegar a 7–8 h'}</p>
+   <div class="tl">${tl.map(([m,t,p])=>`<div class="st"><b>${m2hm(m)}</b>${t}<p>${p}</p></div>`).join('')}</div>
+   <button class="btn gh w" style="margin-top:6px" data-act="slRem">Crear estos recordatorios en mi agenda</button></div>
+  <div class="card rise" style="--i:2"><h3>Hábitos para dormir mejor</h3>
+   ${[['👩‍👧‍👦','Mamá de tres: protege tu descanso','Turnen con David las levantadas nocturnas y deja lista la noche anterior la ropa y loncheras: menos pendientes, mente más tranquila.'],['⏰','Mismo horario todos los días','Acostarte y despertar a la misma hora, también el fin de semana, es lo que más mejora el sueño.'],['💤','Siesta corta','Si la necesitas: 20 min y antes de las 3 p.m.'],['🫖','Cena que ayuda','Avena, banano, nueces, yogur o té de manzanilla: aportan magnesio y triptófano.'],['🌙','Fase lútea','Tu temperatura sube unos días antes del periodo: cobija ligera y cuarto fresco.'],['❤️','Sueño y presión','Dormir bien baja la presión. Si roncas fuerte, despiertas cansada o con dolor de cabeza, coméntalo a tu médico: la apnea del sueño sube la presión.'],['🧘‍♀️','Respiración 4-7-8','Inhala 4 s, sostén 7 s, exhala 8 s. Repite 4 veces en la cama.']].map(([e,t,p])=>`<div class="tip2"><span class="e">${e}</span><div><b>${t}</b><p>${p}</p></div></div>`).join('')}</div>`};
+/* presión arterial */
+const preR=()=>{const L=S.bp.slice(-30),last=L.at(-1),wk=S.bp.filter(x=>Date.now()-x.ts<7*864e5),av=wk.length?[Math.round(wk.reduce((a,b)=>a+b.s,0)/wk.length),Math.round(wk.reduce((a,b)=>a+b.d,0)/wk.length)]:null;
+  const ch=L.length>1?(()=>{const W=300,H=110,mx=Math.max(160,...L.map(x=>x.s))+5,mn=Math.min(60,...L.map(x=>x.d))-5,X=i=>(i/(L.length-1)*W).toFixed(1),Y=v=>(H-(v-mn)/(mx-mn)*H).toFixed(1);
+    return`<svg viewBox="-6 -6 312 122" style="width:100%;height:130px;margin-top:8px"><rect x="0" y="${Y(130)}" width="300" height="${(Y(80)-Y(130)).toFixed(1)}" fill="#ffffff08"/><line x1="0" x2="300" y1="${Y(130)}" y2="${Y(130)}" stroke="#ffb34755" stroke-dasharray="4 4"/><line x1="0" x2="300" y1="${Y(80)}" y2="${Y(80)}" stroke="#ffb34755" stroke-dasharray="4 4"/>
+     <polyline points="${L.map((x,i)=>X(i)+','+Y(x.s)).join(' ')}" fill="none" stroke="#ff4f9b" stroke-width="2.5"/><polyline points="${L.map((x,i)=>X(i)+','+Y(x.d)).join(' ')}" fill="none" stroke="#a8a8b0" stroke-width="2.5"/></svg><div class="row lbl"><span style="color:#ff4f9b">● Sistólica</span><span>● Diastólica</span><span style="color:#ffb347">--- límites 130/80</span></div>`})():'';
+  const cat=last?bpCat(last.s,last.d):null;
+  $('bt_pre').innerHTML=`
+  <div class="card rise"><h3>Registrar presión</h3>
+   <div class="g3" style="margin-top:8px"><label class="lbl">Alta (sistólica)<input class="in" id="bpS" type="number" inputmode="numeric" placeholder="120"></label><label class="lbl">Baja (diastólica)<input class="in" id="bpD" type="number" inputmode="numeric" placeholder="80"></label><label class="lbl">Pulso<input class="in" id="bpP" type="number" inputmode="numeric" placeholder="70"></label></div>
+   <button class="btn w" style="margin-top:12px" data-act="bpSave">Guardar medición</button>
+   ${last?`<div class="bp" style="background:${cat[2]}22;box-shadow:inset 0 0 0 1.5px ${cat[2]}"><div class="lbl">Última · ${new Date(last.ts).getDate()} ${MES[new Date(last.ts).getMonth()].slice(0,3)} ${pad(new Date(last.ts).getHours())}:${pad(new Date(last.ts).getMinutes())}</div><div class="num">${last.s}/${last.d}</div><b style="color:${cat[2]};font-family:var(--f-t);font-style:italic;text-transform:uppercase;font-size:20px">${cat[0]}</b>${last.p?`<div class="lbl">Pulso ${last.p}</div>`:''}</div>`:''}
+   ${last&&(last.s>180||last.d>120)?`<div class="alert"><b>⚠️ Presión muy alta.</b> Espera 5 min y vuelve a medir. Si sigue arriba de 180/120, o tienes dolor de pecho, dolor de cabeza fuerte, visión borrosa o falta de aire, ve de inmediato a emergencias.</div>`:''}
+   ${av?`<p class="note">Promedio de 7 días: <b style="color:#fff">${av[0]}/${av[1]}</b> · ${bpCat(av[0],av[1])[0]}</p>`:''}${ch}</div>
+  <div class="card rise" style="--i:1"><h3>Por qué es importante para ti</h3>
+   <p style="margin:8px 0 0;font-size:15px">Haber tenido <b>preeclampsia</b> en dos embarazos aumenta el riesgo de presión alta y de enfermedades del corazón a lo largo de la vida, aunque los embarazos ya pasaron. La buena noticia: el ejercicio, la comida baja en sal, dormir bien y controlarla seguido reducen mucho ese riesgo.</p>
+   <div class="tip2" style="margin-top:6px"><span class="e">🩺</span><div><b>Chequeo anual</b><p>Presión, glucosa y colesterol una vez al año. Cuéntale a tu médico de tus preeclampsias.</p></div></div>
+   <div class="tip2"><span class="e">📅</span><div><b>Mídela 2–3 veces por semana</b><p>Mismo horario, idealmente en la mañana antes del café.</p></div></div></div>
+  <div class="card rise" style="--i:2"><h3>Cómo medirla bien</h3>
+   ${[['🪑','Sentada 5 minutos antes','Espalda apoyada, pies en el piso, sin cruzar las piernas.'],['💪','Brazo a la altura del corazón','Apoyado en la mesa, brazalete sobre la piel.'],['🚫','30 min antes: nada de café, cigarro ni ejercicio','Y con la vejiga vacía.'],['2️⃣','Dos mediciones','Con 1 minuto de diferencia; anota el promedio.']].map(([e,t,p])=>`<div class="tip2"><span class="e">${e}</span><div><b>${t}</b><p>${p}</p></div></div>`).join('')}
+   <p class="note">Rangos según la Asociación Americana del Corazón: normal menos de 120/80 · elevada 120–129/<80 · grado 1: 130–139/80–89 · grado 2: 140/90 o más. Esta app no reemplaza a tu médico.</p></div>`};
 
 /* ---------- EL TOQUE DE DAVID ---------- */
 const DAVID=['Jaquie, hoy entrena con coraje. Yo ya estoy orgulloso de ti.','La disciplina es amor propio en acción, y tú lo tienes de sobra.','Cada salto es un paso más hacia tu mejor versión. ¡Vamos, mi amor!','No te compares con nadie: tu única competencia es la Jaquie de ayer.','Euforia, coraje y disciplina. Así eres tú.','Tu constancia inspira a toda la casa. Los niños aprenden de ti.','Si hoy cuesta, hazlo despacio, pero hazlo. Aquí estoy contigo.','Eres la receta perfecta: fuerza, dulzura y carácter.','Respira hondo: un vaso de agua, tu música y a darle.','Me encanta verte crecer. Hoy vas por una serie más.','Los resultados llegan a quien no se rinde. Y tú no te rindes.','Si hoy necesitas descansar, descansa: escuchar tu cuerpo también es disciplina.','Gracias por cuidarte. Cuando te cuidas, nos cuidas a todos.','Lo difícil se vuelve hábito, y el hábito se vuelve tu fuerza.','Tu sonrisa después de entrenar es mi parte favorita del día.','Paso a paso, mi amor. Lo estás haciendo increíble.','Hoy no busques perfecto, busca constante.','Eres más fuerte de lo que crees. Yo lo sé.','Cada ayuno, cada rutina, cada vaso de agua: todo suma. Sigue.','Te admiro, Jaquie. Hoy y siempre.','Que nada te detenga hoy, corazón valiente.'];
@@ -1164,9 +1284,14 @@ const A2={
  evWater:b=>{S.wa.goal=+b.dataset.v;save();toast(`Meta de agua: ${(S.wa.goal/1000).toFixed(1)} L 💧`)},
  fGoal:b=>{S.fa.goal=+b.dataset.v;save();R.ayuno()},
  fToggle:()=>{const f=S.fa;if(f.start&&!A2._fc){const h=(Date.now()-f.start)/36e5;$('shB').innerHTML=`<div class="grab"></div><h3>¿Terminar tu ayuno?</h3><p class="note" style="font-size:15px">Llevas <b style="color:var(--ink)">${fmt(h*3600)}</b> de tu meta de ${f.goal} h. Se guardará en tu historial.</p><div class="g2" style="margin-top:14px"><button class="btn gh" data-act="shX">Seguir ayunando</button><button class="btn" data-act="fEnd">Sí, terminar</button></div>`;$('shM').classList.add('on');return}A2._fc=0;if(f.start){const h=(Date.now()-f.start)/36e5;f.hist.push({date:dk(new Date(f.start)),h,goal:f.goal});f.start=null;h>=f.goal?david('ayuno',`${h.toFixed(1)} horas de ayuno.`):toast(`Ayuno de ${h.toFixed(1)} h guardado. Rompe con algo suave 💗`)}else{const v=$('fStart').value;f.start=v?Math.min(Date.now(),new Date(v).getTime()):Date.now();buzz(40)}save();R.ayuno()},
- 'w+':b=>{const k=dk(new Date());(S.wa.log[k]=S.wa.log[k]||[]).push(+b.dataset.v);S.wa.last=Date.now();buzz(20);save();R.agua();if(wToday()>=S.wa.goal&&wToday()-(+b.dataset.v)<S.wa.goal)david('agua')},
- wUndo:()=>{const l=S.wa.log[dk(new Date())];l&&l.pop();save();R.agua()},
+ 'w+':b=>{const k=dk(new Date()),n=new Date();(S.wa.log[k]=S.wa.log[k]||[]).push(+b.dataset.v);(S.wa.times[k]=S.wa.times[k]||[]).push(`${pad(n.getHours())}:${pad(n.getMinutes())}`);S.wa.last=Date.now();buzz(20);save();R.agua();if(wToday()>=S.wa.goal&&wToday()-(+b.dataset.v)<S.wa.goal)david('agua')},
+ wUndo:()=>{const l=S.wa.log[dk(new Date())];l&&l.pop();const t=S.wa.times[dk(new Date())];t&&t.pop();save();R.agua()},
  notif:()=>{try{Notification.requestPermission().then(p=>toast(p==='granted'?'Notificaciones activadas':'El navegador no permitió notificaciones; te avisaré dentro de la app'))}catch(x){toast('Este navegador no permite notificaciones aquí; te avisaré dentro de la app')}},
+ bTab:b=>{bTab=b.dataset.k;if(location.hash==='#agua')history.replaceState(null,'','#bienestar');R.bienestar()},
+ slQ:b=>{slQ=+b.dataset.v;document.querySelectorAll('.qual button').forEach(x=>x.classList.toggle('on',x===b))},
+ slSave:()=>{const h=+$('slH').value;if(!h)return toast('Escribe cuántas horas dormiste');S.sl.log[dk(new Date())]={h,q:slQ};save();sueR();toast(h>=7?'¡Buen descanso! 😴':'Anotado. Hoy intenta acostarte un poco antes 💗')},
+ slRem:()=>{const w=hm2m(S.sl.wake),b=hm2m(S.sl.bed),t=m=>{m=((m%1440)+1440)%1440;return`${pad(Math.floor(m/60))}:${pad(m%60)}`};const L=[[b-8*60,'☕','Último café del día'],[b-60,'📵','Pantallas fuera'],[b-30,'🛁','Ritual para dormir']];S.ag.ev=S.ag.ev.filter(e=>!e.sl);L.forEach(([m,e,n],i)=>S.ag.ev.push({id:'s'+Date.now()+i,d:dk(new Date()),t:t(m),title:n,emo:e,rep:'dia',c:'#a88bb0',sl:1}));save();toast('Recordatorios de sueño creados en tu agenda ⏰')},
+ bpSave:()=>{const sy=+$('bpS').value,di=+$('bpD').value,pu=+$('bpP').value;if(!sy||!di||sy<70||sy>260||di<40||di>160)return toast('Revisa los números de tu presión');S.bp.push({ts:Date.now(),s:sy,d:di,p:pu||0});save();preR();buzz(30);const c=bpCat(sy,di);toast(c[1]==='g'?'¡Presión normal! 💚':'Anotado: '+c[0])},
  shX:()=>$('shM').classList.remove('on'),fEnd:()=>{$('shM').classList.remove('on');A2._fc=1;A2.fToggle()},
  cyQuick:()=>{const v=$('cyDate').value;if(!v)return toast('Elige la fecha');if(!S.cy.starts.includes(v))S.cy.starts.push(v);S.cy.len=Math.min(45,Math.max(20,+$('cyQL').value||28));selD=dk(new Date());save();R.ciclo();buzz([30,40,30]);toast('¡Listo! Ya calculé tu ciclo 🌸')},
  cyToday:()=>{const t=dk(new Date());if(!S.cy.starts.includes(t)){S.cy.starts.push(t);save();R.ciclo();david('periodo')}else toast('Ya está registrado hoy')},
@@ -1184,6 +1309,7 @@ bind('cyLen',v=>{S.cy.len=Math.min(45,Math.max(20,+v||28));R.ciclo()});bind('cyP
 const setCfg=(k,v)=>{const c=cfg();S.wk.cfg=S.wk.cfg||{};S.wk.cfg[c.id]=Object.assign(S.wk.cfg[c.id]||{},{[k]:k==='kg'?Math.max(0,+v||0):Math.max(k==='rest'?0:1,+v||1)});wDraw()};
 bind('cSets',v=>setCfg('sets',v));bind('cAmt',v=>setCfg('amt',v));bind('cRest',v=>setCfg('rest',v));bind('cKg',v=>setCfg('kg',v));bind('cAuto',v=>S.wk.auto=+v);
 bind('fStart',v=>{if(S.fa.start&&v)S.fa.start=Math.min(Date.now(),new Date(v).getTime());R.ayuno()});
+['slWake','slBed'].forEach(id=>document.addEventListener('change',e=>{if(e.target.id===id){S.sl[id==='slWake'?'wake':'bed']=e.target.value;save();sueR()}}));
 bind('wGoal',v=>{S.wa.goal=Math.max(500,+v||2500);R.agua()});bind('wEvery',v=>S.wa.every=+v);bind('wFrom',v=>S.wa.from=+v);bind('wTo',v=>S.wa.to=+v);
 try{if('serviceWorker'in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 loadSongs();go();
