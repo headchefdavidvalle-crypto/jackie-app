@@ -39,8 +39,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px;position:relative
 .btn.gh{color:var(--ink);background:linear-gradient(180deg,#34343a,#26262b);box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #0000003a,0 8px 18px -10px #000,0 2px 4px #0006}
 .btn.dk{color:#fff;background:linear-gradient(180deg,#2a2a2f,#121214)}
 .btn.sm{min-height:40px;padding:0 14px;border-radius:12px;font-size:15px}
-.btn.w{width:100%}.btn{white-space:nowrap}
-#toolM .row{flex-wrap:nowrap}#toolM .chip{padding:0 12px;font-size:14px}
+.btn.w{width:100%}.btn[disabled]{pointer-events:none}.btn{white-space:nowrap}
+#toolM .sheet>.row{flex-wrap:nowrap}#toolM .chip{padding:0 12px;font-size:14px}
 .chip{min-height:38px;padding:0 16px;border-radius:10px;font-size:15px;font-family:var(--f-t);font-weight:600;font-style:italic;text-transform:uppercase;letter-spacing:.4px;background:linear-gradient(180deg,#303035,#25252a);box-shadow:inset 0 1px 0 #ffffff10,0 3px 8px -4px #000;color:var(--ink);white-space:nowrap;transition:transform .12s,background .25s,color .25s}
 .chip:active{transform:scale(.95)}
 .chip.on{background:linear-gradient(180deg,#ff4f9b,#e9157a);color:#fff;box-shadow:inset 0 1px 0 #ffffff45,0 6px 14px -8px #ff2d87}
@@ -1216,19 +1216,55 @@ setInterval(()=>{if(cur>=0&&songs[cur]){S.mu.last={id:songs[cur].id,pos:A.curren
 const resume=()=>{const l=S.mu.last;if(!l||cur>=0)return;const i=songs.findIndex(s=>s.id===l.id);if(i<0)return;cur=i;queue=songs.map(s=>s.id);qi=i;url=URL.createObjectURL(songs[i].blob);A.src=url;A.addEventListener('loadedmetadata',()=>{A.currentTime=Math.min(l.pos||0,(A.duration||1)-1)},{once:true});mSession();mUI()};
 const _ls=loadSongs;loadSongs=()=>_ls().then(()=>{resume();rateUI()});
 
-/* ---------- CONTADOR DE SALTOS + CALCULADORA ---------- */
-S.cnt=Object.assign({cur:0,series:[],start:0,hist:[]},S.cnt||{});
-const cntDraw=()=>{const c=S.cnt,tot=c.series.reduce((a,b)=>a+b,0)+c.cur,mins=c.start?(Date.now()-c.start)/6e4:0;
-  $('toolCnt').innerHTML=`<button class="tc" id="tcBtn" aria-label="Contar un salto"><div><div class="num" id="tcN">${c.cur}</div><small>toca por cada salto</small></div></button>
-   <div class="g3" style="margin-top:12px"><button class="btn gh" data-act="cMinus">−1</button><button class="btn gh" data-act="cPlus10">+10</button><button class="btn gh" data-act="cPlus50">+50</button></div>
-   <div class="g2" style="margin-top:10px"><button class="btn" data-act="cSerie">Cerrar serie</button><button class="btn gh" data-act="cReset">Reiniciar</button></div>
-   <div class="g3" style="margin-top:14px"><div class="kpi"><small>Total</small><b>${tot}</b></div><div class="kpi"><small>Series</small><b>${c.series.length}</b></div><div class="kpi"><small>Por minuto</small><b>${mins>.2?Math.round(tot/mins):'—'}</b></div></div>
-   <div style="margin-top:10px">${c.series.map((n,i)=>`<div class="srow"><span>Serie ${i+1}</span><b>${n} saltos</b></div>`).join('')}</div>
-   ${tot?`<button class="btn dk w" style="margin-top:12px" data-act="cSave">Guardar en mi historial</button>`:''}
-   ${c.hist.length?`<div class="lbl" style="margin-top:14px">Sesiones guardadas</div>${c.hist.slice(-5).reverse().map(h=>`<div class="srow"><span>${h.date} · ${h.series} series</span><b>${h.total} saltos</b></div>`).join('')}`:''}`;
-  $('tcBtn').addEventListener('pointerdown',e=>{e.preventDefault();cntTap(1)})};
-const cntTap=n=>{const c=S.cnt;if(!c.start)c.start=Date.now();c.cur=Math.max(0,c.cur+n);buzz(n>0?12:30);const tot=c.series.reduce((a,b)=>a+b,0)+c.cur;if(n>0&&tot%100===0)beep(990,140);else if(n>0&&tot%50===0)beep(760,90);
-  const el=$('tcN');if(el&&Math.abs(n)===1){el.textContent=c.cur;const b=$('tcBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');clearTimeout(cntTap.t);cntTap.t=setTimeout(()=>{save();cntDraw()},900)}else{save();cntDraw()}};
+/* ---------- CONTADOR DE SALTOS (manual + sensor de movimiento) + CALCULADORA ---------- */
+S.cnt=Object.assign({cur:0,series:[],start:0,hist:[],mode:'auto',kind:'saltos',sens:{saltos:6,pasos:2.6},autoSer:1,voice:0},S.cnt||{});
+const MS={on:0,arm:1,last:0,lvl:0,got:0,wl:null,raf:0};
+const cTot=()=>S.cnt.series.reduce((a,b)=>a+b,0)+S.cnt.cur;
+const cntDraw=()=>{const c=S.cnt,tot=cTot(),mins=c.start?(Date.now()-c.start)/6e4:0,au=c.mode==='auto',th=c.sens[c.kind];
+  $('toolCnt').innerHTML=`<div class="g2" style="margin-top:10px"><button class="chip ${!au?'on':''}" data-act="cMode" data-v="man">👆 Manual</button><button class="chip ${au?'on':''}" data-act="cMode" data-v="auto">📱 Automático</button></div>
+   <button class="tc" id="tcBtn" aria-label="Contar"><div><div class="num" id="tcN">${c.cur}</div><small>${au?(MS.on?(c.kind==='saltos'?'saltos · escuchando':'pasos · escuchando'):'toca Iniciar'):'toca por cada salto'}</small></div></button>
+   ${au?`<div class="g2"><button class="btn ${MS.on?'dk':''}" data-act="cSens">${MS.on?'⏹ Detener':'▶ Iniciar'}</button><button class="btn gh" data-act="cPocket" ${MS.on?'':'disabled style="opacity:.45"'}>🌙 Bolsillo</button></div>
+    <div class="how"><span style="font-size:22px">👖</span><span><b>Cómo usarlo:</b> toca <b>Iniciar</b>, luego <b>Modo bolsillo</b> y guarda el teléfono en la bolsa del pants. <b>No lo bloquees</b>: el bloqueo apaga el sensor. La pantalla queda negra para ahorrar batería y tu música sigue sonando.</span></div>
+    <div class="lbl" style="margin-top:12px">Intensidad del movimiento <span id="mtrT" style="float:right"></span></div>
+    <div class="bar" style="height:12px;position:relative;margin-top:6px"><i id="mtr" style="width:0;transition:width .08s"></i><b style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff"></b></div>
+    <div class="row sb lbl" style="margin-top:4px"><span>Más sensible</span><span>Menos sensible</span></div>
+    <input type="range" id="cSensR" min="${c.kind==='saltos'?3:1.2}" max="${c.kind==='saltos'?12:5}" step="0.2" value="${th}" style="width:100%;accent-color:#ff2d87">
+    <p class="note" style="margin-top:2px">Haz 5 saltos de prueba: si no los cuenta, mueve hacia “Más sensible”; si cuenta de más, hacia “Menos sensible”.</p>
+    <div class="row" style="margin-top:8px"><button class="chip ${c.kind==='saltos'?'on':''}" data-act="cKind" data-v="saltos">🪢 Saltos</button><button class="chip ${c.kind==='pasos'?'on':''}" data-act="cKind" data-v="pasos">🚶‍♀️ Pasos</button><button class="chip ${c.autoSer?'on':''}" data-act="cAutoSer">⏸ Serie automática</button><button class="chip ${c.voice?'on':''}" data-act="cVoice">🔊 Voz</button></div>
+    <p class="note">Serie automática: si dejas de saltar 4 segundos, cierra la serie sola. Voz: te dice tu cuenta cada 50.</p>`
+   :`<div class="g3" style="margin-top:12px"><button class="btn gh" data-act="cMinus">−1</button><button class="btn gh" data-act="cPlus10">+10</button><button class="btn gh" data-act="cPlus50">+50</button></div>`}
+   <div class="g2" style="margin-top:10px"><button class="btn gh" data-act="cSerie">Cerrar serie</button><button class="btn gh" data-act="cReset">Reiniciar</button></div>
+   <div class="g3" style="margin-top:14px"><div class="kpi"><small>Total</small><b id="tcTot">${tot}</b></div><div class="kpi"><small>Series</small><b>${c.series.length}</b></div><div class="kpi"><small>Por minuto</small><b>${mins>.2?Math.round(tot/mins):'—'}</b></div></div>
+   <div style="margin-top:10px">${c.series.map((n,i)=>`<div class="srow"><span>Serie ${i+1}</span><b>${n} ${c.kind}</b></div>`).join('')}</div>
+   ${tot?`<button class="btn w" style="margin-top:12px" data-act="cSave">Guardar en mi historial</button>`:''}
+   ${c.hist.length?`<div class="lbl" style="margin-top:14px">Sesiones guardadas</div>${c.hist.slice(-5).reverse().map(h=>`<div class="srow"><span>${h.date} · ${h.series} series</span><b>${h.total} ${h.kind||'saltos'}</b></div>`).join('')}`:''}`;
+  $('tcBtn').addEventListener('pointerdown',e=>{e.preventDefault();cntTap(1)});
+  const r=$('cSensR');if(r)r.addEventListener('input',e=>{S.cnt.sens[S.cnt.kind]=+e.target.value;save()})};
+const say=t=>{try{if(!S.cnt.voice||!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=1.1;u.volume=1;speechSynthesis.speak(u)}catch(e){}};
+const cntTap=(n,sensor)=>{const c=S.cnt;if(!c.start)c.start=Date.now();c.cur=Math.max(0,c.cur+n);if(!sensor)buzz(n>0?12:30);const tot=cTot();
+  if(n>0&&tot%100===0){beep(990,140);say(tot+' '+c.kind)}else if(n>0&&tot%50===0){beep(760,90);say(tot+'')}
+  const el=$('tcN');if(el)el.textContent=c.cur;const t2=$('tcTot');if(t2)t2.textContent=tot;const pk=$('pkN');if(pk)pk.textContent=c.cur;
+  if(Math.abs(n)===1){const b=$('tcBtn');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}clearTimeout(cntTap.t);cntTap.t=setTimeout(()=>{save();if($('toolM').classList.contains('on'))cntDraw()},sensor?4500:900)}else{save();cntDraw()}};
+const onMot=e=>{const a=e.accelerationIncludingGravity,b=e.acceleration;let d;if(a&&a.x!=null)d=Math.hypot(a.x,a.y,a.z)-9.81;else if(b&&b.x!=null)d=Math.hypot(b.x,b.y,b.z);else return;MS.got=1;
+  MS.lvl=Math.max(Math.abs(d),MS.lvl*.9);const c=S.cnt,th=c.sens[c.kind],now=performance.now(),ref=c.kind==='saltos'?240:300;
+  if(MS.arm&&d>th&&now-MS.last>ref){MS.last=now;MS.arm=0;cntTap(1,true)}else if(d<th*.35)MS.arm=1};
+const meter=()=>{if(!MS.on)return;const m=$('mtr'),th=S.cnt.sens[S.cnt.kind];if(m){m.style.width=Math.min(100,MS.lvl/(th*2)*100)+'%';$('mtrT').textContent=MS.lvl.toFixed(1)}MS.raf=requestAnimationFrame(meter)};
+const wake=async()=>{try{if('wakeLock'in navigator&&MS.on&&!MS.wl){MS.wl=await navigator.wakeLock.request('screen');MS.wl.addEventListener('release',()=>MS.wl=null)}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
+const sensOn=async()=>{try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){await DeviceMotionEvent.requestPermission()}}catch(e){}
+  if(!('DeviceMotionEvent'in window))return toast('Este teléfono no tiene sensor de movimiento disponible');
+  MS.on=1;MS.got=0;MS.arm=1;MS.last=0;addEventListener('devicemotion',onMot);await wake();if(!S.cnt.start)S.cnt.start=Date.now();cntDraw();meter();buzz([40,60,40]);
+  setTimeout(()=>{if(MS.on&&!MS.got){toast('El sensor no responde: revisa en Ajustes del navegador que el sitio tenga permiso de “Sensores de movimiento”.')}},2500)};
+const sensOff=()=>{MS.on=0;removeEventListener('devicemotion',onMot);cancelAnimationFrame(MS.raf);try{MS.wl&&MS.wl.release()}catch(e){}MS.wl=null;pocketOff();save();cntDraw()};
+setInterval(()=>{const c=S.cnt;if(MS.on&&c.autoSer&&c.cur>=5&&performance.now()-MS.last>4000){c.series.push(c.cur);c.cur=0;beep(660,200);buzz([80,60,80]);say(`Serie ${c.series.length}: ${c.series.at(-1)} ${c.kind}`);save();if($('toolM').classList.contains('on'))cntDraw();const pk=$('pkS');if(pk)pk.textContent=`Serie ${c.series.length} lista · total ${cTot()}`}},500);
+/* modo bolsillo: pantalla negra, bloquea toques, el sensor sigue */
+let pkT;
+const pocketOn=()=>{if(!MS.on)return;const d=document.createElement('div');d.id='pocket';d.innerHTML=`<div style="text-align:center;color:#3a3a3f;font-family:var(--f-t);font-style:italic"><div id="pkN" style="font-size:90px;font-weight:800;line-height:1">${S.cnt.cur}</div><div style="font-size:16px;text-transform:uppercase;letter-spacing:1px">${S.cnt.kind} · contando</div><div id="pkS" style="font-size:14px;margin-top:8px"></div><div style="font-size:13px;margin-top:40px;font-family:var(--f-b);font-style:normal">Mantén presionado 2 segundos para salir</div></div>`;
+  d.style.cssText='position:fixed;inset:0;background:#000;z-index:50;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none';
+  const down=e=>{e.preventDefault();clearTimeout(pkT);pkT=setTimeout(()=>{pocketOff();buzz(80)},2000)},up=e=>{e.preventDefault();clearTimeout(pkT)};
+  d.addEventListener('pointerdown',down);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);d.addEventListener('contextmenu',e=>e.preventDefault());
+  document.body.appendChild(d);try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const pocketOff=()=>{const d=$('pocket');if(d)d.remove();try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}if($('toolM').classList.contains('on'))cntDraw()};
 let cx='';const K=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];
 $('keys').innerHTML=K.map(k=>`<button class="${'÷×−+'.includes(k)?'op':k==='='?'eqk':''}" data-act="key" data-k="${k}">${k}</button>`).join('');
 const cEval=s=>{const e=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[\d.+\-*/() ]*$/.test(e)||!e)return'';try{const r=Function('"use strict";return('+e+')')();return isFinite(r)?+r.toFixed(8)+'':'Error'}catch(x){return''}};
@@ -1238,11 +1274,13 @@ const key=k=>{buzz(8);if(k==='C')cx='';else if(k==='⌫')cx=cx.slice(0,-1);else 
 const TOOLS={
  tools:()=>{$('toolM').classList.add('on');cntDraw()},toolClose:()=>$('toolM').classList.remove('on'),
  toolTab:b=>{const t=b.dataset.t;$('tt_cnt').classList.toggle('on',t==='cnt');$('tt_calc').classList.toggle('on',t==='calc');$('toolCnt').style.display=t==='cnt'?'':'none';$('toolCalc').style.display=t==='calc'?'':'none'},
+ cMode:b=>{S.cnt.mode=b.dataset.v;if(S.cnt.mode==='man'&&MS.on)sensOff();save();cntDraw()},cSens:()=>MS.on?sensOff():sensOn(),cPocket:()=>pocketOn(),
+ cKind:b=>{S.cnt.kind=b.dataset.v;save();cntDraw()},cAutoSer:()=>{S.cnt.autoSer=S.cnt.autoSer?0:1;save();cntDraw()},cVoice:()=>{S.cnt.voice=S.cnt.voice?0:1;save();cntDraw();if(S.cnt.voice)say('Voz activada')},
  cMinus:()=>cntTap(-1),cPlus10:()=>cntTap(10),cPlus50:()=>cntTap(50),
  cSerie:()=>{const c=S.cnt;if(!c.cur)return toast('Cuenta algunos saltos primero');c.series.push(c.cur);c.cur=0;beep(660);save();cntDraw();toast(`Serie ${c.series.length} guardada 💪`)},
  cReset:()=>{S.cnt.cur=0;S.cnt.series=[];S.cnt.start=0;save();cntDraw()},
- cSave:()=>{const c=S.cnt;if(c.cur){c.series.push(c.cur);c.cur=0}const tot=c.series.reduce((a,b)=>a+b,0),sec=c.start?Math.round((Date.now()-c.start)/1000):tot/2;const cu=BASE.find(x=>x.id==='cuerda');
-   c.hist.push({date:dk(new Date()),series:c.series.length,total:tot});S.wk.hist.push({date:dk(new Date()),id:'cuerda',name:'Saltos con contador',sets:c.series.length,sec,kcal:kcal(cu,Math.min(sec,tot*0.6)),total:tot});c.series=[];c.start=0;save();cntDraw();david(`¡${tot} saltos! Así se hace, mi amor. Orgulloso de ti.`)},
+ cSave:()=>{const c=S.cnt;if(MS.on)sensOff();if(c.cur){c.series.push(c.cur);c.cur=0}const tot=c.series.reduce((a,b)=>a+b,0),sec=c.start?Math.round((Date.now()-c.start)/1000):tot/2,pas=c.kind==='pasos',cu=pas?{met:3.5}:BASE.find(x=>x.id==='cuerda');
+   c.hist.push({date:dk(new Date()),series:c.series.length,total:tot,kind:c.kind});S.wk.hist.push({date:dk(new Date()),id:pas?'pasos':'cuerda',name:pas?'Caminata (pasos)':'Saltos con contador',sets:c.series.length,sec,kcal:kcal(cu,pas?sec:Math.min(sec,tot*0.6)),total:tot});c.series=[];c.start=0;save();cntDraw();david(`¡${tot} ${c.kind}! Así se hace, mi amor. Orgulloso de ti.`)},
  key:b=>key(b.dataset.k)};
 
 /* ---------- INICIO ---------- */
