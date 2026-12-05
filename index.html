@@ -413,6 +413,7 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
 .li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid var(--line);min-height:52px}.li small{display:block;color:var(--mut);font-size:12.5px}
 .li .cb{width:24px;height:24px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 2px #6b6b75;transition:.2s}.li.ok .cb{background:#ff2d87 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") center/80%;box-shadow:none}.li.ok>span:nth-child(2){text-decoration:line-through;opacity:.5}
 [data-theme=light] .stp{background:#efeef3}
+.pulw{position:relative;width:min(230px,64vw);aspect-ratio:1;margin:0 auto 6px}.pulw>svg{width:100%;height:100%}.pulw .pc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.pulw .num{font-size:56px}.hrt{width:46px;margin:0 auto -4px}.hrt.beat{animation:hb .35s ease-out}@keyframes hb{30%{transform:scale(1.3)}}
 .qual{display:flex;gap:6px;margin-top:8px}.qual button{flex:1;font-size:26px;border-radius:14px;background:#17171a;min-height:52px}.qual button.on{background:#3a2731;box-shadow:0 0 0 2px #ff4f9b}
 </style>
 <section id="bienestar">
@@ -451,6 +452,7 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
   <div class="bt" id="bt_pre"></div>
   <div class="bt" id="bt_beb"></div>
   <div class="bt" id="bt_sup"></div>
+  <div class="bt" id="bt_pul"></div>
 </section>
 
 
@@ -1109,11 +1111,11 @@ S.hl=Object.assign({age:36,kids:3,noPreg:1,presion:1,preecl:1},S.hl||{});
 S.sl=Object.assign({wake:'06:00',bed:'22:30',log:{}},S.sl||{});
 S.bp=S.bp||[];S.wa.times=S.wa.times||{};
 let bTab='agua';
-const BT=[['agua','💧 Hidratación'],['beb','🥤 Bebidas'],['nut','🥗 Nutrición'],['sup','🛒 Súper'],['sue','😴 Sueño'],['pre','❤️ Presión']];
+const BT=[['agua','💧 Hidratación'],['beb','🥤 Bebidas'],['nut','🥗 Nutrición'],['sup','🛒 Súper'],['sue','😴 Sueño'],['pre','❤️ Presión'],['pul','💓 Pulso']];
 const hm2m=s=>{const[a,b]=(s||'0:0').split(':').map(Number);return a*60+b},m2hm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),x=m%60;return`${h%12||12}:${pad(x)} ${h<12?'a.m.':'p.m.'}`};
 const bpCat=(s,d)=>s>180||d>120?['Crisis: busca atención médica YA','r','#ff3b5c']:s>=140||d>=90?['Hipertensión grado 2','r','#ff4f6d']:s>=130||d>=80?['Hipertensión grado 1','y','#ffb347']:s>=120?['Elevada','y','#ffd27a']:['Normal','g','#7fdcaa'];
 R.bienestar=()=>{if(location.hash==='#agua')bTab='agua';$('bTabs').innerHTML=BT.map(([k,n])=>`<button class="chip ${bTab===k?'on':''}" data-act="bTab" data-k="${k}">${n}</button>`).join('');
-  BT.forEach(([k])=>$('bt_'+k).classList.toggle('on',k===bTab));({agua:R.agua,nut:nutR,sue:sueR,pre:preR,beb:bebR,sup:superR})[bTab]()};
+  BT.forEach(([k])=>$('bt_'+k).classList.toggle('on',k===bTab));({agua:R.agua,nut:nutR,sue:sueR,pre:preR,beb:bebR,sup:superR,pul:puR})[bTab]()};
 /* hidratación: complementos */
 const wExtra=()=>{const k=dk(new Date()),l=S.wa.log[k]||[],t=S.wa.times[k]||[],v=wToday(),g=S.wa.goal,h=new Date().getHours()+new Date().getMinutes()/60,exp=Math.max(0,Math.min(1,(h-S.wa.from)/(S.wa.to-S.wa.from)))*g;
   $('wPace').textContent=v>=exp?'✅ vas al día':`⏳ deberías llevar ~${Math.round(exp/50)*50} ml`;
@@ -1403,6 +1405,8 @@ const pdfGo=async()=>{S.hl.med=$('pdfMed').value.trim();S.hl.note=$('pdfNote').v
   const st=[...S.cy.starts].sort(),c=cyc();H('Ciclo menstrual');
   if(c){const lg={};Object.entries(S.cy.logs).filter(([k])=>k>=fromK).forEach(([,L])=>[...(L.cuerpo||[]),...(L.animo||[])].forEach(x=>lg[x]=(lg[x]||0)+1));const top=Object.entries(lg).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>`${k} (${n})`).join(', ');
     KV([['Duración promedio del ciclo',c.len+' días'],['Duración del periodo',S.cy.plen+' días'],['Último periodo',st.at(-1)],['Próximo estimado',dk(c.next)]]);P('Inicios registrados: '+st.slice(-6).join(', '),9);if(top)P('Síntomas más registrados: '+top,9);y+=2}else P('Sin registros de ciclo.',10,GR);
+  const pu=S.pul.filter(x=>x.ts>=from);H('Pulso (medido con la cámara del teléfono)');
+  if(pu.length){const rp=pu.filter(x=>x.c!=='ejercicio'),av=a=>a.length?Math.round(a.reduce((s,x)=>s+x.b,0)/a.length):'—';KV([['Mediciones',pu.length],['Promedio en reposo',av(rp)+' lpm'],['Más alto en reposo',rp.length?Math.max(...rp.map(x=>x.b))+' lpm':'—'],['Más bajo en reposo',rp.length?Math.min(...rp.map(x=>x.b))+' lpm':'—']]);P('Medición por fotopletismografía con la cámara del celular; valor orientativo, no es un dispositivo médico.',8,GR)}else P('Sin mediciones en este periodo.',10,GR);
   const wk=S.wk.hist.filter(x=>x.date>=fromK),ws=Math.max(1,days/7);H('Actividad física');
   KV([['Sesiones registradas',wk.length],['Promedio por semana',(wk.length/ws).toFixed(1)+' sesiones'],['Minutos activos totales',Math.round(wk.reduce((a,b)=>a+b.sec,0)/60)+' min'],['Calorías estimadas',wk.reduce((a,b)=>a+b.kcal,0)+' kcal'],['Saltos de cuerda',wk.filter(x=>x.id==='cuerda'||x.id==='rodillas').reduce((a,b)=>a+(b.total||0),0)],['Tipo de ejercicio','Cuerda, fuerza con mancuernas, core']]);
   const fa=S.fa.hist.filter(x=>x.date>=fromK);H('Ayuno intermitente');
@@ -1662,6 +1666,7 @@ const KB=[
  {k:['ayuno','romper el ayuno','cetosis','autofagia','24 horas','48 horas','72 horas'],f:()=>({t:'Tu ayuno: a las 12 h empieza la cetosis, a las 16–18 h tu cuerpo usa grasa como combustible principal y cerca de las 24 h aumenta la autofagia. <b>Por tu presión</b>, ayunos de más de 24 h solo con el visto bueno de tu médico. Rompe el ayuno con proteína y verdura, no con pan dulce 🍳',a:[go2('⏳ Mi ayuno','#ayuno')]})},
  {k:['cafe','cafeina'],f:()=>({t:'El café negro sin azúcar no rompe el ayuno ☕ Pero por tu presión: máximo 1–2 tazas al día y antes de las 2 p.m. (para que no te quite el sueño). Evita las bebidas energéticas.'})},
  {k:['agua','tomar agua','hidrat','sed'],f:()=>({t:`Llevas <b>${(wToday()/1000).toFixed(1)} L</b> de ${(S.wa.goal/1000).toFixed(1)} L. ${wToday()>=S.wa.goal?'¡Meta cumplida! 🎉':'Un vaso ahora mismo y vas mejor 💧'} El agua ayuda a tu presión, a tu piel y a controlar el hambre.`,a:[go2('💧 Registrar agua','#agua')]})},
+ {k:['pulso','latidos','frecuencia cardiaca','ritmo cardiaco','corazon acelerado','palpitaciones'],f:()=>{const a=puAvg(),l=S.pul.at(-1);return{t:`${l?`Tu última medición fue de <b>${l.b} latidos por minuto</b>. `:''}${a?`Tu promedio en reposo de 2 semanas es de <b>${a}</b>. `:''}En reposo lo sano está entre 60 y 100; mientras más bajo (sin síntomas), mejor condición. Puedes medirlo con la cámara en 30 segundos 💓 Si sientes palpitaciones con mareo, dolor de pecho o falta de aire, busca atención médica.`,a:[go2('💓 Medir mi pulso','#bienestar')]}}},
  {k:['presion','hipertension','tension alta','preeclampsia'],f:()=>({t:'Por tus antecedentes de preeclampsia, cuidar tu presión es lo más importante para tu corazón ❤️ Lo que más ayuda: menos sal (menos de 1,500 mg al día), potasio (banano, aguacate, frijol), 150 min de ejercicio moderado a la semana, dormir bien y medirla 2–3 veces por semana. Puedes escribirme tu medición, por ejemplo "130/85".',a:[go2('❤️ Registrar presión','#bienestar')]})},
  {k:['dolor de cabeza','migrana','jaqueca'],f:()=>({t:'Toma agua primero 💧 y descansa en un lugar oscuro. Revisa si te saltaste comidas o dormiste poco. <b>Mídete la presión</b>: si sale 180/120 o más, o el dolor es muy fuerte y de golpe, ve a emergencias. Si estás cerca de tu periodo, la caída de estrógeno lo provoca a veces.'})},
  {k:['colico','me duele el vientre','dolor de regla','dolor menstrual'],f:()=>({t:'Para los cólicos 💗: calor en el vientre (bolsa de agua tibia), estiramientos suaves como la postura del niño y gato–vaca, té de jengibre o manzanilla y magnesio (chocolate oscuro, nueces). Si el dolor no te deja hacer tu vida, coméntalo con tu ginecóloga.',a:[go2('🧘‍♀️ Estiramientos de periodo','#estirar')]})},
@@ -1885,6 +1890,65 @@ setInterval(()=>{const n=new Date(),hm=`${pad(n.getHours())}:${pad(n.getMinutes(
 document.addEventListener('change',e=>{if(e.target.id==='moT'){S.mo.t=e.target.value;save();toast('Hora guardada ⏰')}});
 const MO={moDone:()=>{const k=dk(new Date());S.mo.log[k]=S.mo.log[k]?0:1;save();R.momento();if(S.mo.log[k])toast('Te lo merecías 💗')},moSkip:()=>{S.mo.sk=(S.mo.sk||0)+1;save();R.momento()},moOn:()=>{S.mo.on=S.mo.on?0:1;save();R.momento()}};
 
+/* =========== PULSO CON LA CÁMARA (fotopletismografía) =========== */
+S.pul=S.pul||[];
+let PU=null,puCtx='reposo',puRes=null;
+const PUDUR=30;
+const puAnalyze=(xs,ts)=>{const n=xs.length;if(n<60)return null;const dur=(ts[n-1]-ts[0])/1000,fs=n/dur;
+  const w=Math.max(3,Math.round(fs*.75)),det=xs.map((x,i)=>{let s=0,c=0;for(let j=Math.max(0,i-w);j<=Math.min(n-1,i+w);j++){s+=xs[j];c++}return-(x-s/c)});
+  const sm=det.map((x,i)=>(det[Math.max(0,i-1)]+x+det[Math.min(n-1,i+1)])/3),mean=sm.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(sm.reduce((a,b)=>a+(b-mean)**2,0)/n)||1;
+  const pk=[];const g=.33*fs;for(let i=2;i<n-2;i++){if(sm[i]>sm[i-1]&&sm[i]>=sm[i+1]&&sm[i]>sm[i-2]&&sm[i]>=sm[i+2]&&sm[i]>mean+.25*sd){if(pk.length&&i-pk.at(-1)<g){if(sm[i]>sm[pk.at(-1)])pk[pk.length-1]=i}else pk.push(i)}}
+  let iv=[];for(let i=1;i<pk.length;i++){const d=(ts[pk[i]]-ts[pk[i-1]])/1000;if(d>=.33&&d<=1.6)iv.push(d)}if(iv.length<5)return{sm,pk,bad:1};
+  const med=[...iv].sort((a,b)=>a-b)[iv.length>>1];iv=iv.filter(d=>Math.abs(d-med)/med<.25);if(iv.length<5)return{sm,pk,bad:1};
+  const m=iv.reduce((a,b)=>a+b,0)/iv.length,cv=Math.sqrt(iv.reduce((a,b)=>a+(b-m)**2,0)/iv.length)/m;return{bpm:Math.round(60/m),cv,beats:iv.length,sm,pk,fs}};
+const puDrawWave=()=>{const c=$('puW');if(!c||!PU)return;const x=c.getContext('2d'),W=c.width=c.clientWidth*2,H=c.height=c.clientHeight*2;x.clearRect(0,0,W,H);const n=PU.xs.length;if(n<20)return;
+  const k=Math.min(n,Math.round((PU.fs||30)*5)),xs=PU.xs.slice(-k),w=Math.max(3,Math.round((PU.fs||30)*.75));const d=xs.map((v,i)=>{let s=0,c2=0;for(let j=Math.max(0,i-w);j<=Math.min(k-1,i+w);j++){s+=xs[j];c2++}return-(v-s/c2)});const mx=Math.max(...d.map(Math.abs))||1;
+  x.lineWidth=4;x.strokeStyle='#ff2d87';x.lineJoin='round';x.beginPath();d.forEach((v,i)=>{const px=i/(k-1)*W,py=H/2-v/mx*H*.4;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()};
+const puLoop=()=>{if(!PU)return;const{v,cx}=PU;if(v.readyState>=2){cx.drawImage(v,0,0,40,30);const d=cx.getImageData(0,0,40,30).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const N=d.length/4;r/=N;g/=N;b/=N;
+   const fing=r>90&&r>g*1.7&&r>b*1.7,now=performance.now();
+   if(!fing){PU.lost=(PU.lost||0)+1;if(PU.lost>20){PU.xs=[];PU.ts=[];PU.t0=now}$('puS').textContent=r<40?'Está muy oscuro: enciende la linterna o busca más luz':'Cubre completa la cámara y la linterna con la yema del dedo 👆'}
+   else{PU.lost=0;PU.xs.push(r);PU.ts.push(now);const el=(now-PU.t0)/1000;PU.fs=PU.xs.length/Math.max(.1,el);$('puS').textContent=el<6?'Leyendo tu pulso… no muevas el dedo':'Muy bien, sigue así… respira normal';
+    if(Math.floor(el)!==PU.sec){PU.sec=Math.floor(el);if(el>8){const a=puAnalyze(PU.xs,PU.ts);if(a&&a.bpm){$('puB').textContent=a.bpm;PU.lb=a.bpm}}
+     const pc=Math.min(1,el/PUDUR),C=2*Math.PI*88;$('puRing').setAttribute('stroke-dashoffset',C*(1-pc));if(el>=PUDUR)return puEnd()}
+    if(PU.lb){const ib=60/PU.lb*1000;if(!PU.nb||now>PU.nb){PU.nb=now+ib;const h=$('puH');h.classList.remove('beat');void h.offsetWidth;h.classList.add('beat')}}}
+   puDrawWave()}PU.raf=requestAnimationFrame(puLoop)};
+const puStop=()=>{if(!PU)return;cancelAnimationFrame(PU.raf);try{PU.tr.applyConstraints({advanced:[{torch:false}]}).catch(()=>{})}catch(e){}PU.st.getTracks().forEach(t=>t.stop());PU=null};
+const puEnd=()=>{const a=puAnalyze(PU.xs,PU.ts);puStop();beep(880,160);buzz([60,40,60]);
+  puRes=a&&a.bpm&&a.bpm>=35&&a.bpm<=200?{bpm:a.bpm,cv:a.cv,q:a.beats>=18&&a.cv<.12?'Buena':a.beats>=12?'Regular':'Baja',ts:Date.now()}:{err:1};puR()};
+const puStart=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return toast('Este navegador no permite usar la cámara aquí');
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false}),tr=st.getVideoTracks()[0];
+   let torch=0;try{await tr.applyConstraints({advanced:[{torch:true}]});torch=1}catch(e){}
+   const v=document.createElement('video');v.playsInline=true;v.muted=true;v.srcObject=st;await v.play();const c=document.createElement('canvas');c.width=40;c.height=30;
+   PU={st,tr,v,cx:c.getContext('2d',{willReadFrequently:true}),xs:[],ts:[],t0:performance.now(),torch};puRes=null;puR();scrollTo({top:0,behavior:'smooth'});if(!torch)toast('Tu teléfono no dejó encender la linterna: mide junto a una lámpara o ventana');puLoop()}
+  catch(e){toast('Necesito permiso para usar la cámara 📷')}};
+const puInterp=(b,ctx)=>{const av=puAvg();if(ctx==='ejercicio')return['🏃‍♀️','Es normal que esté alto después de entrenar. Debería bajar a menos de 100 en unos 5–10 minutos de descanso; mientras más rápido baja, mejor tu condición.','g'];
+  if(b<50)return['🔵','Pulso bajo. Puede ser normal si haces mucho ejercicio, pero si te sientes mareada, muy cansada o con desmayos, coméntalo con tu médico.','y'];
+  if(b<60)return['💙','Pulso tranquilo, un poco bajo pero normal en personas activas.','g'];if(b<=80)return['💚','Pulso en reposo saludable. ¡Muy bien!','g'];
+  if(b<=100)return['💛','Normal, aunque en la parte alta. El cardio constante, dormir bien, menos café y respirar lento lo van bajando con las semanas.','y'];
+  return['🧡','Pulso acelerado en reposo. Siéntate 5 minutos tranquila y vuelve a medir. Si sigue arriba de 100, o tienes palpitaciones, mareo, dolor de pecho o falta de aire, consulta a tu médico'+(b>130?' hoy mismo':'')+'.','r']};
+const puAvg=()=>{const L=S.pul.filter(x=>x.c==='reposo'&&Date.now()-x.ts<14*864e5);return L.length?Math.round(L.reduce((a,b)=>a+b.b,0)/L.length):0};
+const puR=()=>{const el=$('bt_pul');if(!el)return;const C=2*Math.PI*88,L=S.pul.slice(-14),av=puAvg();
+  el.innerHTML=`<div class="card rise" style="text-align:center">
+   <div class="pulw"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="var(--s3)" stroke-width="10" fill="none"/><circle id="puRing" cx="100" cy="100" r="88" stroke="#ff2d87" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${PU?C:0}" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .9s linear"/></svg>
+    <div class="pc"><svg id="puH" class="hrt" viewBox="0 0 64 56"><path d="M32 52S4 36 4 18C4 8 12 3 19 3c6 0 10 4 13 8 3-4 7-8 13-8 7 0 15 5 15 15 0 18-28 34-28 34z" fill="#ff2d87"/></svg><b class="num" id="puB">${PU?'--':puRes&&puRes.bpm?puRes.bpm:'30 s'}</b><span class="lbl">${PU||puRes&&puRes.bpm?'latidos por minuto':'tu pulso'}</span></div></div>
+   ${PU?`<canvas id="puW" style="width:100%;height:70px"></canvas><p id="puS" class="lbl" style="font-size:15px;min-height:22px">Coloca tu dedo…</p><button class="btn gh w" data-act="puCancel">Cancelar</button>`
+   :puRes&&puRes.err?`<div class="alert">No pude leer bien tu pulso 🙈 Asegúrate de cubrir <b>cámara y linterna</b> con la yema del dedo, sin apretar fuerte y sin moverte. Inténtalo de nuevo.</div><button class="btn w" style="margin-top:12px" data-act="puGo">Intentar de nuevo</button>`
+   :puRes?(()=>{const it=puInterp(puRes.bpm,puCtx);return`<div class="how" style="margin-top:6px"><span style="font-size:24px">${it[0]}</span><span>${it[1]}</span></div>
+     <div class="g3" style="margin-top:10px"><div class="kpi"><small>Calidad</small><b>${puRes.q}</b></div><div class="kpi"><small>Ritmo</small><b style="font-size:17px">${puRes.cv<.08?'Regular':puRes.cv<.15?'Normal':'Variable'}</b></div><div class="kpi"><small>Tu promedio</small><b>${av||'—'}</b></div></div>
+     ${puRes.q==='Baja'?'<p class="note">⚠️ La señal fue débil: toma este resultado como aproximado y repite la medición.</p>':''}${puRes.cv>=.15&&puRes.q!=='Baja'?'<p class="note">Tu ritmo varió en esta medición; casi siempre es por movimiento. Si se repite seguido estando quieta, coméntalo con tu médico.</p>':''}
+     <div class="row" style="margin-top:10px;justify-content:center">${[['reposo','😌 En reposo'],['despertar','🌅 Al despertar'],['ejercicio','🏃‍♀️ Después de entrenar']].map(([k,n])=>`<button class="chip ${puCtx===k?'on':''}" data-act="puCtx" data-k="${k}">${n}</button>`).join('')}</div>
+     <div class="g2" style="margin-top:12px"><button class="btn" data-act="puSave">Guardar</button><button class="btn gh" data-act="puGo">Medir otra vez</button></div>`})()
+   :`<p style="margin:4px 0 12px;font-size:15px">Pon la <b>yema de tu dedo índice</b> cubriendo la <b>cámara trasera y la linterna</b>, sin apretar. Quédate quieta 30 segundos.</p><button class="btn w" data-act="puGo">💓 Medir mi pulso</button>`}</div>
+  <div class="card rise" style="--i:1"><div class="row sb"><h3>Mis mediciones</h3>${av?`<span class="pill">Reposo: ${av} lpm</span>`:''}</div>
+   ${L.length>1?(()=>{const W=300,H=90,bs=L.map(x=>x.b),mn=Math.min(50,...bs)-5,mx=Math.max(110,...bs)+5,X=i=>(i/(L.length-1)*W).toFixed(1),Y=v=>(H-(v-mn)/(mx-mn)*H).toFixed(1);return`<svg viewBox="-6 -6 312 102" style="width:100%;height:110px;margin-top:8px"><rect x="0" y="${Y(100)}" width="300" height="${(Y(60)-Y(100)).toFixed(1)}" fill="#7fdcaa18"/><polyline points="${L.map((x,i)=>X(i)+','+Y(x.b)).join(' ')}" fill="none" stroke="#ff2d87" stroke-width="2.5"/>${L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.b)}" r="3.5" fill="${x.c==='ejercicio'?'#ffb347':'#ff2d87'}"/>`).join('')}</svg><div class="lbl">Banda verde: rango normal en reposo (60–100) · puntos naranjas: después de entrenar</div>`})():''}
+   ${S.pul.slice(-8).reverse().map(x=>{const d=new Date(x.ts);return`<div class="srow"><span>${d.getDate()} ${MES[d.getMonth()].slice(0,3)} ${pad(d.getHours())}:${pad(d.getMinutes())} · ${{reposo:'😌 reposo',despertar:'🌅 al despertar',ejercicio:'🏃‍♀️ post-entreno'}[x.c]}</span><b>${x.b} lpm</b></div>`}).join('')||'<div class="empty">Aún no tienes mediciones.</div>'}</div>
+  <div class="card rise" style="--i:2"><h3>Para una lectura confiable</h3>
+   ${[['🪑','Sentada y quieta','Mide después de 5 minutos en reposo, con el brazo apoyado.'],['👆','Dedo suave','Cubre cámara y linterna con la yema; si aprietas fuerte, cortas la circulación y falla la lectura.'],['🌅','Mejor al despertar','El pulso en reposo de la mañana es el más útil para ver tu progreso: baja cuando mejora tu condición.'],['☕','Sin café ni ejercicio antes','Espera 30 minutos después de café, cigarro o entrenar (salvo que quieras medir tu recuperación).']].map(([e,t,p])=>`<div class="tip2"><span class="e">${e}</span><div><b>${t}</b><p>${p}</p></div></div>`).join('')}
+   <p class="note">La cámara mide el pulso por los cambios de color de tu dedo con cada latido. Es una buena referencia, pero no es un aparato médico y <b>no mide la presión arterial</b>. Si tienes síntomas, confía en lo que sientes y consulta.</p></div>`};
+const PUA={puGo:()=>puStart(),puCancel:()=>{puStop();puRes=null;puR()},puCtx:b=>{puCtx=b.dataset.k;puR()},
+ puSave:()=>{if(!puRes||!puRes.bpm)return;S.pul.push({ts:puRes.ts,b:puRes.bpm,q:puRes.q,c:puCtx});save();puRes=null;puR();toast('Pulso guardado 💓')}};
+addEventListener('hashchange',()=>{if(PU&&route()!=='bienestar')puStop()});
+
 /* ---------- INICIO ---------- */
 R.inicio=()=>{greet();dCard();const c=cyc(),v=wToday(),f=S.fa,fh=f.start?(Date.now()-f.start)/36e5:0,p=todayPlan(),dn=doneOn(dk(new Date())).length;
   const T=[['#ciclo',c?PHI[c.ph].e:'🌸','Ciclo',c?`Día ${c.day}`:'Empezar',c?`${c.ph} · periodo en ${Math.max(0,diff(c.next,new Date()))} d`:'Registra tu periodo',c?c.day/c.len:0],
@@ -1947,7 +2011,7 @@ const A2={
  dvDelD:b=>{S.dv.dates.splice(+b.dataset.i,1);save();dvEdit()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(['shClose','toolClose'].includes(a)&&e.target!==b)return;
-  (MU[a]||TOOLS[a]||SU[a]||LK[a]||BK[a]||AM[a]||DI[a]||FO[a]||RT[a]||SPA[a]||BRA[a]||CK[a]||PI[a]||VI[a]||MO[a]||A2[a])?.(b)});
+  (MU[a]||TOOLS[a]||SU[a]||LK[a]||BK[a]||AM[a]||DI[a]||FO[a]||RT[a]||SPA[a]||BRA[a]||CK[a]||PI[a]||VI[a]||MO[a]||PUA[a]||A2[a])?.(b)});
 const bind=(id,fn)=>$(id).addEventListener('change',e=>{fn(e.target.value);save()});
 bind('cyLen',v=>{S.cy.len=Math.min(45,Math.max(20,+v||28));R.ciclo()});bind('cyPlen',v=>{S.cy.plen=Math.min(10,Math.max(2,+v||5));R.ciclo()});
 const setCfg=(k,v)=>{const c=cfg();S.wk.cfg=S.wk.cfg||{};S.wk.cfg[c.id]=Object.assign(S.wk.cfg[c.id]||{},{[k]:k==='kg'?Math.max(0,+v||0):Math.max(k==='rest'?0:1,+v||1)});wDraw()};
