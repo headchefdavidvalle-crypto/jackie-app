@@ -194,6 +194,7 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
   <div class="card rise" style="padding-top:22px">
     <div class="wheel"><svg viewBox="0 0 200 200" id="wheelSvg"></svg><div class="ctr" id="wheelCtr"></div></div>
     <div class="phases" id="phaseRow"></div>
+    <div id="cyAct"></div>
   </div>
   <div class="card rise" style="--i:1" id="phaseCard"></div>
   <div class="card rise" style="--i:2">
@@ -317,6 +318,9 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
 
 <!-- ================= AYUNO ================= -->
 <style>
+.watch,.wheel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.how{display:flex;gap:10px;align-items:flex-start;background:#151216;border-radius:16px;padding:11px 13px;margin-top:12px;font-size:14px;color:#ddd0d6;box-shadow:inset 0 2px 6px #000a;text-align:left}.how b{color:var(--ink)}.how>span:first-child{flex:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:left}.trio .kpi b{font-size:16px;font-weight:500}
 .watch{position:relative;width:min(320px,86vw);aspect-ratio:1;margin:6px auto 4px}
 .watch svg{width:100%;height:100%;overflow:visible}
 .watch .dig{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
@@ -337,10 +341,12 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
   <div class="sec-h"><div><h2>Mi ayuno</h2><p>Cronómetro de fases metabólicas</p></div></div>
   <div class="card rise" style="text-align:center">
     <div class="watch"><svg viewBox="0 0 300 300" id="wSvg"></svg><div class="dig" id="wDig"></div></div>
+    <div class="trio" id="fTrio"></div>
+    <div class="lbl" style="text-align:left;margin-top:16px">1 · Elige cuántas horas vas a ayunar</div>
     <div class="tabs" id="fProt" style="justify-content:flex-start;margin-top:6px"></div>
-    <label class="lbl" style="text-align:left">Hora de inicio<input class="in" id="fStart" type="datetime-local"></label>
+    <label class="lbl" style="text-align:left;margin-top:6px">2 · ¿A qué hora fue tu última comida?<input class="in" id="fStart" type="datetime-local"></label>
     <button class="btn w" style="margin-top:14px" data-act="fToggle" id="fBtn">Empezar ayuno</button>
-    <div class="fuel"><div class="lbl" style="text-align:left">Tu combustible ahora</div><div class="tr"><i id="fuelDot"></i></div><div class="lg"><span>Glucosa</span><span>Mixto</span><span>Grasa / cetonas</span></div></div>
+    <div class="fuel"><div class="lbl" style="text-align:left">Qué está usando tu cuerpo como energía: <b id="fuelTxt" style="color:var(--ink)"></b></div><div class="tr"><i id="fuelDot"></i></div><div class="lg"><span>Glucosa</span><span>Mixto</span><span>Grasa / cetonas</span></div></div>
   </div>
   <div class="card rise" style="--i:1"><h3>Lo que pasa en tu cuerpo</h3><div id="fStages"></div>
     <p class="note">Ayunos de más de 24 h: hazlos con el visto bueno de tu médico, con agua y electrolitos. Detente si sientes mareo fuerte, palpitaciones o debilidad.</p></div>
@@ -741,6 +747,11 @@ const wheel=()=>{const c=cyc(),L=c?c.len:S.cy.len,day=c?Math.min(c.day,L):0,r=82
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const m=$('wMk');if(m)m.style.transform=`rotate(${ang}deg)`}));
   const left=c?diff(c.next,new Date()):0;
   $('wheelCtr').innerHTML=c?`<div><div class="em">${PHI[c.ph].e}</div><b>Día ${c.day}</b><div class="lbl">${left>0?`periodo en ${left} d`:left===0?'periodo hoy':`${-left} d de retraso`}</div></div>`:`<div><div class="em">🌸</div><b style="font-size:24px">Empecemos</b><div class="lbl">marca tu último periodo</div></div>`;
+  $('cyAct').innerHTML=c?`<div class="how"><span style="font-size:22px">${PHI[c.ph].e}</span><span>Hoy es el <b>día ${c.day}</b> de tu ciclo y estás en <b>${PHI[c.ph].t.toLowerCase()}</b>. El punto blanco de la rueda eres tú hoy; cada rayita es un día. Tu próximo periodo llega ${left>0?`en <b>${left} días</b> (${c.next.getDate()} de ${MES[c.next.getMonth()]})`:left===0?'<b>hoy</b>':`con <b>${-left} días de retraso</b>`}.</span></div>
+     <div class="g2" style="margin-top:12px"><button class="btn" data-act="cyToday">🩸 Me bajó hoy</button><button class="btn gh" data-act="goSym">📝 Síntomas</button></div>`
+   :`<div class="how" style="display:block"><b>Paso 1:</b> dime qué día empezó tu último periodo y cada cuántos días te baja (normalmente 28).</div>
+     <div class="g2"><label class="lbl">Empezó el<input class="in" type="date" id="cyDate" value="${dk(new Date())}" max="${dk(new Date())}"></label><label class="lbl">Me baja cada (días)<input class="in" type="number" id="cyQL" value="${S.cy.len}" min="20" max="45"></label></div>
+     <button class="btn w" style="margin-top:12px" data-act="cyQuick">Calcular mi ciclo</button>`;
   $('phaseRow').innerHTML=Object.keys(PHI).map(p=>`<div class="${c&&c.ph===p?'on':''}"><span>${PHI[p].e}</span>${p}</div>`).join('');};
 const symGrid=(id,g)=>{const L=S.cy.logs[selD]||{};$(id).innerHTML=SYM[g].map(([n,e])=>`<button class="${(L[g]||[]).includes(n)?'on':''}" data-act="sym" data-g="${g}" data-o="${n}"><span>${e}</span>${n}</button>`).join('')};
 let lastSym='';
@@ -748,7 +759,7 @@ R.ciclo=()=>{const c=cyc();wheel();$('cyLen').value=S.cy.len;$('cyPlen').value=S
   const p=c?PHI[c.ph]:null;$('cySub').textContent=c?`${p.e} ${p.t} · ${p.en.toLowerCase()}`:'Tu cuerpo, entendido';
   $('phaseCard').innerHTML=c?`<div class="row" style="gap:12px"><span style="font-size:38px">${p.e}</span><div><h3>${p.t}</h3><span class="lbl">${p.en}</span></div></div><p style="margin:10px 0 0">${p.h}</p>
    <div class="g2" style="margin-top:12px"><div class="kpi"><small>🏋️ Entrena</small><div style="font-size:14px;margin-top:4px">${p.tr}</div></div><div class="kpi"><small>🥗 Come</small><div style="font-size:14px;margin-top:4px">${p.nu}</div></div></div>`
-   :`<h3>Registra tu periodo</h3><p class="note">Elige el día en que empezó tu último periodo (Hoy, o desde la Agenda) y toca “Inició mi periodo”. Con eso calculo tus fases, ovulación y te doy consejos de entreno para cada etapa.</p>`;
+   :'';$('phaseCard').style.display=c?'':'none';
   const d=pd(selD),isT=selD===dk(new Date()),isS=S.cy.starts.includes(selD);
   $('logTitle').textContent=isT?'¿Cómo te sientes hoy?':`${d.getDate()} de ${MES[d.getMonth()]}`;
   $('perBtns').innerHTML=`<button class="btn ${isS?'gh':''} sm" data-act="pStart">${isS?'Quitar inicio de periodo':'🩸 Inició mi periodo'+(isT?' hoy':' este día')}</button>`;
@@ -889,19 +900,23 @@ const PROT=[12,14,16,18,20,24,36,48,72];
 let fBuilt=0;
 const fBuild=()=>{const f=S.fa,span=Math.max(f.goal,1),C=150,r=112;
   let ticks='';for(let i=0;i<60;i++){const a=i/60*2*Math.PI,l=i%5?5:10,r1=140,r2=r1-l;ticks+=`<line x1="${(C+r1*Math.sin(a)).toFixed(1)}" y1="${(C-r1*Math.cos(a)).toFixed(1)}" x2="${(C+r2*Math.sin(a)).toFixed(1)}" y2="${(C-r2*Math.cos(a)).toFixed(1)}" stroke="${i%5?'#ffffff22':'#ffffff55'}" stroke-width="${i%5?1:2}" stroke-linecap="round"/>`}
-  const marks=STG.filter(s=>s[0]>0&&s[0]<=span).map(s=>{const a=s[0]/span*2*Math.PI;return`<g><circle cx="${(C+r*Math.sin(a)).toFixed(1)}" cy="${(C-r*Math.cos(a)).toFixed(1)}" r="11" fill="#1b181c" stroke="#ffffff22"/><text x="${(C+r*Math.sin(a)).toFixed(1)}" y="${(C-r*Math.cos(a)+4.5).toFixed(1)}" text-anchor="middle" font-size="12">${s[1]}</text></g>`}).join('');
+  const marks=STG.filter(s=>s[0]>0&&s[0]<=span).map(s=>{const a=s[0]/span*2*Math.PI;return`<g><circle cx="${(C+r*Math.sin(a)).toFixed(1)}" cy="${(C-r*Math.cos(a)).toFixed(1)}" r="11" fill="#1b181c" stroke="#ffffff22"/><text x="${(C+r*Math.sin(a)).toFixed(1)}" y="${(C-r*Math.cos(a)+4.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#e9b3c2" font-family="Outfit">${s[0]}h</text></g>`}).join('')+`<text x="150" y="${150-r-24}" text-anchor="middle" font-size="9" fill="#a99ca4" font-family="Outfit">inicio</text>`;
   const L=2*Math.PI*r;
   $('wSvg').innerHTML=`<defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d6df"/><stop offset="1" stop-color="#c9577a"/></linearGradient><radialGradient id="fFace" cx=".4" cy=".35"><stop offset="0" stop-color="#29232a"/><stop offset="1" stop-color="#121014"/></radialGradient><filter id="fGlow"><feGaussianBlur stdDeviation="4"/></filter></defs>
    <circle cx="150" cy="150" r="148" fill="#19161a" stroke="#ffffff10"/><circle cx="150" cy="150" r="128" fill="url(#fFace)"/>${ticks}
    <circle cx="150" cy="150" r="${r}" fill="none" stroke="#0d0b0e" stroke-width="16"/>
    <circle id="fArc" cx="150" cy="150" r="${r}" fill="none" stroke="url(#fg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" transform="rotate(-90 150 150)" style="transition:stroke-dashoffset 1s linear"/>
    <g id="fTip"><circle r="13" fill="#f5d6df" opacity=".5" filter="url(#fGlow)"/><circle r="7" fill="#fff"/></g>${marks}
-   <g id="fSec" style="transform-origin:150px 150px"><path d="M150 4 l4 9 h-8z" fill="#e9b3c2"/><circle cx="150" cy="17" r="2.2" fill="#fff"/></g>`;fBuilt=f.goal};
+   `;fBuilt=f.goal};
 const fTick=()=>{const f=S.fa,on=!!f.start,now=Date.now(),sec=on?(now-f.start)/1000:0,h=sec/3600,span=f.goal,r=112,L=2*Math.PI*r,pc=Math.min(1,h/span);if(fBuilt!==f.goal||!$('fArc'))fBuild();
   $('fArc').setAttribute('stroke-dashoffset',(L*(1-pc)).toFixed(1));const a=pc*2*Math.PI;$('fTip').setAttribute('transform',`translate(${(150+r*Math.sin(a)).toFixed(1)} ${(150-r*Math.cos(a)).toFixed(1)})`);
-  $('fSec').style.transform=`rotate(${on?(now/1000%60)*6:0}deg)`;
+  
   const cur=[...STG].reverse().find(s=>h>=s[0]),nx=STG.find(s=>s[0]>h);
-  $('wDig').innerHTML=on?`<div><small>${cur[1]} ${cur[2]}</small><div class="num">${fmt(sec)}</div><small>${h>=f.goal?'¡Meta cumplida! 🎉':'faltan '+fmt((f.goal-h)*3600)}</small></div>`:`<div><small>Meta</small><div class="num">${f.goal} h</div><small>lista cuando tú digas</small></div>`;
+  $('wDig').innerHTML=on?`<div><small>Llevas</small><div class="num">${fmt(sec)}</div><small>de ${f.goal} horas · ${Math.floor(pc*100)}%</small></div>`:`<div><small>Tu meta</small><div class="num">${f.goal} h</div><small>toca “Empezar ayuno”</small></div>`;
+  const end=new Date((on?f.start:now)+f.goal*36e5),et=`${end.getHours()%12||12}:${pad(end.getMinutes())} ${end.getHours()<12?'a.m.':'p.m.'}${dk(end)!==dk(new Date())?' (mañana)':''}`;
+  $('fTrio').innerHTML=on?`<div class="kpi"><small>Ahora</small><b>${cur[1]} ${cur[2]}</b></div><div class="kpi"><small>Sigue</small><b>${nx?nx[1]+' '+nx[2]:'—'}</b><small>${nx?'en '+fmt((nx[0]-h)*3600):''}</small></div><div class="kpi"><small>Terminas</small><b>${h>=f.goal?'¡Ya! 🎉':et}</b><small>${h>=f.goal?'puedes comer':'faltan '+fmt((f.goal-h)*3600)}</small></div>`
+   :`<div class="how" style="grid-column:1/-1"><span style="font-size:22px">⏳</span><span><b>¿Cómo funciona?</b> Elige tus horas, pon la hora de tu última comida y toca <b>Empezar ayuno</b>. El anillo se va llenando y te digo en qué fase está tu cuerpo. Si empezaras ahora, terminarías a las <b>${et}</b>.</span></div>`;
+  $('fuelTxt').textContent=!on?'—':h<8?'la comida reciente (glucosa)':h<12?'reservas de glucógeno':h<16?'empezando a usar grasa':'grasa y cetonas 🔥';
   $('fuelDot').style.left=(on?Math.min(95,h<12?5+h/12*40:h<18?45+(h-12)/6*25:70+Math.min(1,(h-18)/30)*25):5)+'%';
   return{h,cur,on}};
 let fRAF;const fLoop=()=>{if(route()!=='ayuno')return;fTick();fRAF=setTimeout(fLoop,1000-Date.now()%1000)};
@@ -1150,10 +1165,14 @@ const A2={
    S.name=$('pName').value.trim()||'Jaquie';S.kg=e.kg;S.ev=e;S.plan=mkPlan(e);S.evH=S.evH.filter(x=>x.d!==e.date);S.evH.push({d:e.date,kg:e.kg,wa:e.wa,hi:e.hi});save();evRender();buzz([30,40,30]);setTimeout(()=>$('evOut').scrollIntoView({behavior:'smooth'}),80);toast('Tu dictamen y plan están listos ✨')},
  evWater:b=>{S.wa.goal=+b.dataset.v;save();toast(`Meta de agua: ${(S.wa.goal/1000).toFixed(1)} L 💧`)},
  fGoal:b=>{S.fa.goal=+b.dataset.v;save();R.ayuno()},
- fToggle:()=>{const f=S.fa;if(f.start){const h=(Date.now()-f.start)/36e5;f.hist.push({date:dk(new Date(f.start)),h,goal:f.goal});f.start=null;h>=f.goal?david('ayuno',`${h.toFixed(1)} horas de ayuno.`):toast(`Ayuno de ${h.toFixed(1)} h guardado. Rompe con algo suave 💗`)}else{const v=$('fStart').value;f.start=v?Math.min(Date.now(),new Date(v).getTime()):Date.now();buzz(40)}save();R.ayuno()},
+ fToggle:()=>{const f=S.fa;if(f.start&&!A2._fc){const h=(Date.now()-f.start)/36e5;$('shB').innerHTML=`<div class="grab"></div><h3>¿Terminar tu ayuno?</h3><p class="note" style="font-size:15px">Llevas <b style="color:var(--ink)">${fmt(h*3600)}</b> de tu meta de ${f.goal} h. Se guardará en tu historial.</p><div class="g2" style="margin-top:14px"><button class="btn gh" data-act="shX">Seguir ayunando</button><button class="btn" data-act="fEnd">Sí, terminar</button></div>`;$('shM').classList.add('on');return}A2._fc=0;if(f.start){const h=(Date.now()-f.start)/36e5;f.hist.push({date:dk(new Date(f.start)),h,goal:f.goal});f.start=null;h>=f.goal?david('ayuno',`${h.toFixed(1)} horas de ayuno.`):toast(`Ayuno de ${h.toFixed(1)} h guardado. Rompe con algo suave 💗`)}else{const v=$('fStart').value;f.start=v?Math.min(Date.now(),new Date(v).getTime()):Date.now();buzz(40)}save();R.ayuno()},
  'w+':b=>{const k=dk(new Date());(S.wa.log[k]=S.wa.log[k]||[]).push(+b.dataset.v);S.wa.last=Date.now();buzz(20);save();R.agua();if(wToday()>=S.wa.goal&&wToday()-(+b.dataset.v)<S.wa.goal)david('agua')},
  wUndo:()=>{const l=S.wa.log[dk(new Date())];l&&l.pop();save();R.agua()},
  notif:()=>{try{Notification.requestPermission().then(p=>toast(p==='granted'?'Notificaciones activadas':'El navegador no permitió notificaciones; te avisaré dentro de la app'))}catch(x){toast('Este navegador no permite notificaciones aquí; te avisaré dentro de la app')}},
+ shX:()=>$('shM').classList.remove('on'),fEnd:()=>{$('shM').classList.remove('on');A2._fc=1;A2.fToggle()},
+ cyQuick:()=>{const v=$('cyDate').value;if(!v)return toast('Elige la fecha');if(!S.cy.starts.includes(v))S.cy.starts.push(v);S.cy.len=Math.min(45,Math.max(20,+$('cyQL').value||28));selD=dk(new Date());save();R.ciclo();buzz([30,40,30]);toast('¡Listo! Ya calculé tu ciclo 🌸')},
+ cyToday:()=>{const t=dk(new Date());if(!S.cy.starts.includes(t)){S.cy.starts.push(t);save();R.ciclo();david('periodo')}else toast('Ya está registrado hoy')},
+ goSym:()=>{selD=dk(new Date());R.ciclo();setTimeout(()=>$('symFlow').scrollIntoView({behavior:'smooth',block:'center'}),80)},
  dvOpen:()=>{S.dv.open=dk(new Date());save();dCard();$('dvCard').classList.add('rise')},dvOk:()=>$('dvM').classList.remove('on'),dvClose:()=>$('dvE').classList.remove('on'),
  dvPinOk:()=>{const v=$('dvPin').value.trim();if(!S.dv.pin){if(!/^\d{4,6}$/.test(v))return $('dvErr').textContent='Usa de 4 a 6 números';S.dv.pin=v;save();dvEdit()}else if(v===S.dv.pin)dvEdit();else $('dvErr').textContent='PIN incorrecto'},
  dvSave:()=>{S.dv.msgs=$('dvMsgs').value.split('\n').map(x=>x.trim()).filter(Boolean);save();$('dvE').classList.remove('on');dCard();toast('Mensajes guardados ✓')},
