@@ -591,6 +591,8 @@ section{display:none}section.on{display:block;animation:sec .45s var(--ease)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pad button{height:70px;border-radius:50%;font-family:var(--f-t);font-size:30px;font-weight:600;color:#fff;background:#ffffff12;box-shadow:inset 0 1px 0 #ffffff14;display:grid;place-items:center;margin:0 auto;width:70px}.pad button:active{background:#ff2d8766}
 </style>
 <style>
+.hubG{font-family:var(--f-t);font-weight:700;font-style:italic;text-transform:uppercase;font-size:16px;letter-spacing:.4px;color:var(--mut);margin:16px 2px 8px}
+button.hb{border:0;font:inherit;cursor:pointer}
 .hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
 .hb{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 12px;border-radius:18px;text-align:left;color:inherit;text-decoration:none;background:linear-gradient(180deg,#26262bf2,#1e1e22f2);box-shadow:inset 0 1px 0 #ffffff0d,var(--sh);transition:transform .15s;min-height:0}
 .hb:active{transform:scale(.96)}.hb .e{font-size:28px;line-height:1.1}.hb b{font-family:var(--f-t);font-style:italic;text-transform:uppercase;font-size:17px;line-height:1}.hb small{color:var(--mut);font-size:12px;line-height:1.25}
@@ -1639,9 +1641,20 @@ const secHTML=(id,t,sub)=>`<section id="${id}"><div class="sec-h"><div><h2>${t}<
 const YOS=[['amiga','Mi amiga','Pregúntame lo que quieras, aquí estoy'],['diario','Mi diario','Tu espacio secreto'],['comida','Mis comidas','Lo que comes hoy'],['retos','Mis retos','30 días que te transforman'],['estirar','Estiramientos','Muévete suave, siéntete ligera'],['respirar','Respira','3 minutos para ti'],['chequeos','Mis chequeos','Tu salud preventiva'],['piel','Mi piel','Rutina de mañana y noche'],['vitaminas','Vitaminas y medicinas','Que no se te olvide nada'],['momento','Mi momento','Tiempo solo para ti']];
 document.querySelector('main').insertAdjacentHTML('beforeend',YOS.map(x=>secHTML(...x)).join(''));
 ROUTES.push(...YOS.map(x=>x[0]));
-const TILES=[['amiga','💬','Mi amiga','Platica conmigo'],['diario','📔','Mi diario','Tu espacio secreto'],['comida','🥑','Comidas','Calorías y macros'],['retos','🏆','Retos 30 días','Únete a uno'],['estirar','🧘‍♀️','Estirar','Rutinas suaves'],['respirar','🌬️','Respirar','Calma en 3 min'],['chequeos','🩺','Chequeos','Salud preventiva'],['piel','✨','Mi piel','Mañana y noche'],['vitaminas','💊','Vitaminas','Tomas del día'],['momento','☕','Mi momento','Solo para ti'],['pulso','💓','Mi pulso','Con la cámara'],['musica','🎵','Música','Tu playlist'],['logros','🏅','Logros','Tus medallas']];
-const hubHTML=()=>`<div class="sec-h" style="margin-top:18px"><div><h3 style="font-size:28px">Para ti</h3><p>Todo lo que necesitas, en un toque</p></div></div><div class="hub">${TILES.map((t,i)=>`<a class="hb rise" style="--i:${i}" href="#${t[0]}"><span class="e">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}</div>
- <div class="card rise frase" style="--i:3"><span style="font-size:26px">💭</span><div><div class="lbl">Frase de hoy</div><p>${frase()}</p></div></div>`;
+const HUB=[['💗 Yo y mi ánimo',[['#amiga','💬','Mi amiga','Platica conmigo'],['#diario','📔','Mi diario','Tu espacio secreto'],['#respirar','🌬️','Respirar','Calma en 3 min'],['#momento','☕','Mi momento','Solo para ti'],['#musica','🎵','Música','Tu playlist']]],
+ ['💪 Ejercicio',[['#entreno','🏋️‍♀️','Rutinas','Cuerda y pesas'],['!cnt','🪢','Contador','Saltos en tu bolsa'],['#estirar','🧘‍♀️','Estirar','Rutinas suaves'],['#retos','🏆','Retos 30 días','Únete a uno'],['#logros','🏅','Logros','Rachas y medallas']]],
+ ['🌸 Mi cuerpo',[['#ciclo','🩸','Mi ciclo','Periodo y síntomas'],['#ayuno','⏳','Ayuno','Cronómetro'],['bienestar:agua','💧','Agua','Tu vaso del día'],['bienestar:pre','❤️','Presión','Registro y consejos'],['bienestar:pul','💓','Mi pulso','Con la cámara'],['bienestar:sue','😴','Sueño','Descansa mejor']]],
+ ['🥗 Comida y casa',[['#comida','🥑','Comidas','Calorías y macros'],['bienestar:nut','🥗','Nutrición','Qué y cuándo comer'],['bienestar:beb','🥤','Bebidas','Recetas baratas'],['bienestar:sup','🛒','Súper','Tu lista de compras'],['#agenda','📅','Agenda','Recordatorios']]],
+ ['🩺 Cuidarme',[['#vitaminas','💊','Vitaminas','Tomas del día'],['#chequeos','🩺','Chequeos','Salud preventiva'],['#piel','✨','Mi piel','Mañana y noche']]],
+ ['⚙️ Mi cuenta',[['#perfil','📋','Mi perfil','Evaluación y plan'],['perfil:🔒','🔒','PIN y huella','Protege tu app'],['perfil:🩺 Reporte','📄','Reporte PDF','Para tu médico'],['perfil:☁️','☁️','Respaldo','Guarda tus datos']]]];
+const hbLink=(t,i)=>{const h=t[0],c=`class="hb rise" style="--i:${i}"`,in_=`<span class="e">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small>`;return h.startsWith('#')?`<a ${c} href="${h}">${in_}</a>`:`<button ${c} data-act="hubGo" data-h="${esc(h)}">${in_}</button>`};
+const hubHTML=()=>`<div class="sec-h" style="margin-top:18px"><div><h3 style="font-size:28px">Todo para ti</h3><p>Toda tu app, ordenada. Toca lo que necesites.</p></div></div>
+ ${HUB.map(([g,L])=>`<div class="hubG">${g}</div><div class="hub">${L.map(hbLink).join('')}</div>`).join('')}
+ <div class="card rise frase" style="--i:3;margin-top:14px"><span style="font-size:26px">💭</span><div><div class="lbl">Frase de hoy</div><p>${frase()}</p></div></div>`;
+const HUBA={hubGo:b=>{const h=b.dataset.h;if(h==='!cnt'){TOOLS.tools();TOOLS.toolTab({dataset:{t:'cnt'}});return}const[r,x]=h.split(':');
+  if(r==='bienestar'){bTab=x;if(location.hash==='#bienestar')R.bienestar();else location.hash='bienestar';scrollTo(0,0);return}
+  const go=()=>{const el=[...document.querySelectorAll('#perfExtra h3')].find(e=>e.textContent.startsWith(x));if(el)el.closest('.card').scrollIntoView({behavior:'smooth',block:'start'})};
+  if(location.hash==='#'+r)go();else{location.hash=r;setTimeout(go,450)}}};
 /* saludo de amiga según contexto */
 const friendLine=()=>{const c=cyc(),h=new Date().getHours(),v=wToday(),st=streak(dayOk.agua),L=[];
   if(c){if(c.ph==='Menstrual')L.push(c.day===1?'Día 1 de tu periodo: hoy tómatelo con calma, ¿va? 🩸':'Estás en tus días: movimiento suave y mucha agua tibia 💗');else if(c.ph==='Folicular')L.push('Estás en tu fase de energía 🌱 ¡Hoy es buen día para subir peso!');else if(c.ph==='Ovulación')L.push('Es tu pico de fuerza 🌸 ¡A romper récords!');else L.push(c.day>=c.len-4?'Tu periodo se acerca 🌙 Si te sientes sensible, es normal; sé amable contigo.':'Fase lútea 🌙: puede darte más hambre, prioriza proteína.')}
@@ -2159,7 +2172,7 @@ const A2={
  dvDelD:b=>{S.dv.dates.splice(+b.dataset.i,1);save();dvEdit()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(['shClose','toolClose'].includes(a)&&e.target!==b)return;
-  (MU[a]||AI[a]||VZA[a]||CONN[a]||TOOLS[a]||SU[a]||LK[a]||BK[a]||AM[a]||DI[a]||FO[a]||RT[a]||SPA[a]||BRA[a]||CK[a]||PI[a]||VI[a]||MO[a]||PUA[a]||A2[a])?.(b)});
+  (MU[a]||HUBA[a]||AI[a]||VZA[a]||CONN[a]||TOOLS[a]||SU[a]||LK[a]||BK[a]||AM[a]||DI[a]||FO[a]||RT[a]||SPA[a]||BRA[a]||CK[a]||PI[a]||VI[a]||MO[a]||PUA[a]||A2[a])?.(b)});
 const bind=(id,fn)=>$(id).addEventListener('change',e=>{fn(e.target.value);save()});
 bind('cyLen',v=>{S.cy.len=Math.min(45,Math.max(20,+v||28));R.ciclo()});bind('cyPlen',v=>{S.cy.plen=Math.min(10,Math.max(2,+v||5));R.ciclo()});
 const setCfg=(k,v)=>{const c=cfg();S.wk.cfg=S.wk.cfg||{};S.wk.cfg[c.id]=Object.assign(S.wk.cfg[c.id]||{},{[k]:k==='kg'?Math.max(0,+v||0):Math.max(k==='rest'?0:1,+v||1)});wDraw()};
