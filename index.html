@@ -1808,14 +1808,16 @@ DATOS DE ELLA: ${S.hl.age} años. Mamá de 3 hijos (dos niños y una niña), ya 
 HOY: ${new Date().toLocaleString('es-GT',{weekday:'long',hour:'2-digit',minute:'2-digit'})}. ${c?`Ciclo día ${c.day} de ${c.len}, fase ${c.ph} (${PHI[c.ph].h} Entreno: ${PHI[c.ph].tr})`:'Ciclo sin registrar.'} Agua: ${(wToday()/1000).toFixed(1)} de ${(wGoalEff()/1000).toFixed(1)} L. ${fh?`En ayuno: ${fh} h de ${f.goal} h.`:'No está en ayuno ahora.'} ${p?`Plan de hoy: ${p.n}.`:''} ${v?`Meta diaria: ~${v.kcalT} kcal, ${v.pr} g proteína.`:''} ${bp?`Últimas presiones: ${bp}.`:''} ${pu?`Pulso en reposo promedio: ${pu}.`:''}
 REGLAS: No diagnosticas ni recetas medicamentos ni dosis; orientas y sugieres consultar cuando corresponde. Ante dolor de pecho, falta de aire, presión ≥180/120, debilidad de un lado, visión borrosa, sangrado abundante, o señales de que alguien quiere hacerse daño: pide buscar ayuda de emergencia de inmediato y apoyarse en alguien de confianza. Para niños enfermos, recuerda acudir al pediatra y nunca das dosis. No inventes datos de ella. Puedes recomendar secciones de la app: Ciclo, Agenda, Rutinas, Ayuno, Salud (agua, bebidas, nutrición, súper, sueño, presión, pulso), Mi diario, Comidas, Retos, Estirar, Respirar, Chequeos, Piel, Vitaminas, Mi momento, Música.`};
 const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/^\s*[-•]\s+/gm,'• ').replace(/\n/g,'<br>');
-const aiAsk=async txt=>{const raw=S.chat.slice(-13,-1).filter(m=>m.t).map(m=>({role:m.w==='u'?'user':'model',text:m.t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,800)}));
+const aiAsk=async(txt,onChunk)=>{const raw=S.chat.slice(-11,-1).filter(m=>m.t).map(m=>({role:m.w==='u'?'user':'model',text:m.t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,600)}));
   const hist=[];raw.forEach(m=>{const l=hist[hist.length-1];if(l&&l.role===m.role)l.parts[0].text+='\n'+m.text;else hist.push({role:m.role,parts:[{text:m.text}]})});while(hist.length&&hist[0].role!=='user')hist.shift();if(hist.length&&hist[hist.length-1].role==='user')hist.pop();
-  const sys=aiCtx();let last='';
-  for(const model of ['gemini-2.5-flash','gemini-2.0-flash','gemini-flash-latest','gemini-2.5-flash-lite']){const body={system_instruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:txt}]}],generationConfig:Object.assign({temperature:.8,maxOutputTokens:1500},model==='gemini-2.5-flash'||model==='gemini-2.5-flash-lite'?{thinkingConfig:{thinkingBudget:0}}:{})};
-    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
-    try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.ai.key},body:JSON.stringify(body),signal:ac.signal});clearTimeout(to);
-      const j=await r.json().catch(()=>({}));if(!r.ok){const m=(j.error&&j.error.message)||('Error '+r.status);if(/API key|API_KEY|permission|PERMISSION/i.test(m)||r.status===401||r.status===403)return{err:'key',msg:m};last=m;continue}
-      const out=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();if(out)return{t:md(out)};last=j.promptFeedback?.blockReason?'respuesta bloqueada':'respuesta vacía'}
+  const sys=aiCtx();let last='';const ML=[...new Set([S.ai.ok,'gemini-2.5-flash-lite','gemini-2.0-flash','gemini-flash-lite-latest','gemini-2.5-flash','gemini-flash-latest'].filter(Boolean))];
+  for(const model of ML){const body={system_instruction:{parts:[{text:sys}]},contents:[...hist,{role:'user',parts:[{text:txt}]}],generationConfig:Object.assign({temperature:.8,maxOutputTokens:700},/^gemini-2\.5/.test(model)?{thinkingConfig:{thinkingBudget:0}}:{})};
+    const ac=new AbortController();let to=setTimeout(()=>ac.abort(),12000);
+    try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.ai.key},body:JSON.stringify(body),signal:ac.signal});
+      if(!r.ok){clearTimeout(to);const j=await r.json().catch(()=>({}));const m=(j.error&&j.error.message)||('Error '+r.status);if(/API key|API_KEY/i.test(m)||r.status===401||r.status===403)return{err:'key',msg:m};last=m;continue}
+      const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='';
+      for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;while((k=buf.indexOf('\n'))>=0){const ln=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!ln.startsWith('data:'))continue;try{const j=JSON.parse(ln.slice(5));const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t){out+=t;clearTimeout(to);to=setTimeout(()=>ac.abort(),15000);onChunk&&onChunk(md(out))}}catch(e){}}}
+      clearTimeout(to);out=out.trim();if(out){if(S.ai.ok!==model){S.ai.ok=model;save()}return{t:md(out)}}last='respuesta vacía'}
     catch(e){clearTimeout(to);last=e.name==='AbortError'?'tardó demasiado':(e.message||'sin conexión')}}
   return{err:'fail',msg:last}};
 
@@ -1824,7 +1826,7 @@ let aiBusy=0;
 const chatSendAI=async t=>{t=(t||'').trim();if(!t||aiBusy)return;aiBusy=1;S.chat.push({w:'u',t:esc(t)});const L=$('chatL');L.insertAdjacentHTML('beforeend',chatMsg('u',esc(t))+'<div class="msg b" id="typ"><span class="av">💗</span><div class="bub"><span class="dotsT"><i></i><i></i><i></i></span></div></div>');$('chatT').value='';L.scrollTop=1e6;
   let r;try{const loc=replyL(t);
   if(loc.safe||!S.ai.key||!navigator.onLine){r=loc.sc?loc:reply(t);await new Promise(z=>setTimeout(z,500+Math.min(1200,(r.t||'').length*4)))}
-  else{const a=await aiAsk(t);const base=loc.sc?loc.t:reply(t).t;
+  else{let bb=null;const a=await aiAsk(t,h=>{if(!bb){$('typ')?.remove();L.insertAdjacentHTML('beforeend',chatMsg('b',''));bb=L.lastElementChild;bb.id='strm'}bb.querySelector('.bub').innerHTML=h;L.scrollTop=1e6});$('strm')?.remove();const base=loc.sc?loc.t:reply(t).t;
     if(a.t)r={t:a.t,a:loc.sc>=3?loc.a:null};
     else if(a.err==='key')r={t:`Mi “cerebro” no aceptó la clave 🔑 Revísala en ⚙️ (arriba).<br><small>${esc(a.msg||'').slice(0,140)}</small><br><br>${base}`,a:loc.a};
     else r={t:`${base}<br><small style="opacity:.6">(Mi cerebro no respondió: ${esc(a.msg||'').slice(0,120)})</small>`,a:loc.a}}}
