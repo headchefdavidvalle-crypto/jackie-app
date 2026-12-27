@@ -1,4 +1,4 @@
-const C='jaquie-v18';
+const C='jaquie-v19';
 const F=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-180.png',
  ...['bc-500','bc-600','bc-700','bc-500-i','bc-600-i','bc-700-i','bc-800-i','bc-900-i','b-400','b-500','b-600','gv'].map(f=>`fonts/${f}.woff2`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>caches.open(C)).then(c=>c.add(new Request('jspdf.umd.min.js',{cache:'reload'})).catch(()=>{})));self.skipWaiting()});
