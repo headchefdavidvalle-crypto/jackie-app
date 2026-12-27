@@ -1,7 +1,7 @@
 {
- "code": 5,
- "name": "2.2",
- "notes": "Actualizaciones desde la app",
- "size": 10528075,
- "sha256": "e12a0cf9f68177a0ff12ce3ce6baf6185a41969d48840ce2402a243eeadabd00"
+ "code": 6,
+ "name": "2.3",
+ "notes": "Audiolibro más claro, diccionario y cartas",
+ "size": 15370078,
+ "sha256": "07626173123a61844049ea8365b0a7c6bb7aeaec3eb3b7290ab72e04ad2fae57"
 }

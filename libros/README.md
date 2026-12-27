@@ -12,3 +12,5 @@ Creado para Jaquie.
 4. Toca **Instalar**.
 
 Para actualizar: dentro de la app, **Ajustes > Actualizaciones**. Los libros y las notas se conservan.
+
+Diccionario: definiciones del [Wikcionario](https://es.wiktionary.org), extraídas con Wiktextract / kaikki.org y resumidas, licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
