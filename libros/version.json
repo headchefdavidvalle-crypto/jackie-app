@@ -1,16 +1,16 @@
 {
-  "code": 19,
-  "name": "3.6",
-  "notes": "Nueva sección Verbo: lecciones, palabras y práctica para hablar con claridad y elegancia.",
-  "size": 33402156,
-  "sha256": "8b64624062039ece62e55f6e6b76795b6a7cd4ff5e54bc3d9832ed4b440fa1a2",
+  "code": 20,
+  "name": "3.7",
+  "notes": "Verbo ahora son clips a pantalla completa: palabra del día, “No digas / Mejor di” y frases con voz.",
+  "size": 33406076,
+  "sha256": "5d9ba44923d2c78e8cd296a222ca0165cfa0d3a17b659ebb73764e034e6f80c9",
   "pc": {
-    "code": 19,
-    "name": "3.6",
-    "notes": "Nueva sección Verbo: lecciones, palabras y práctica para hablar con claridad y elegancia.",
+    "code": 20,
+    "name": "3.7",
+    "notes": "Verbo ahora son clips a pantalla completa: palabra del día, “No digas / Mejor di” y frases con voz.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49144320,
-    "sha256": "12d629db257e5aab8ce38104e3680fc706d617bf93e0462b3cf4eb01c58dd768",
-    "firma": "TTtC+/zVQPAQ9e/IpkkrpIGB2mmmQDZjZvDW21brCURWwEPCzDMN2iGTkgV2ladcmbHy4YpgvSp3xkpZjf2yCw=="
+    "size": 49145344,
+    "sha256": "92eb3087ec8ce60109778248ca92c25ce7ee3a9adbc1184185628a5dcf33e0af",
+    "firma": "1ISjTvHprAoRTRoQciaFUiYV/xs83fP8JXQ9B8eebB8ZwOghRkCAdBjpFlR3xP9speGT6wByaCiQSZFgsA/NBw=="
   }
 }
