@@ -1,16 +1,16 @@
 {
-  "code": 14,
-  "name": "3.1",
-  "notes": "Nuestra canción: suena al abrir la app, desde la copia que tengas guardada.",
+  "code": 15,
+  "name": "3.2",
+  "notes": "Nuestra canción se reconoce sola y suena desde el coro.",
   "size": 33363703,
-  "sha256": "0a072223852d2495d63640dacffb9a231b2b39df8d0843fd35753c876b761dac",
+  "sha256": "6be858b90fd2c86669b90016c47d53c9016765ee5b7b05cf8287b08897391694",
   "pc": {
-    "code": 14,
-    "name": "3.1",
-    "notes": "Nuestra canción: suena al abrir la app, desde la copia que tengas guardada.",
+    "code": 15,
+    "name": "3.2",
+    "notes": "Nuestra canción se reconoce sola y suena desde el coro.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49269248,
-    "sha256": "198df2bf53cdf631e892bd0b6a4274f6b0b1a28238e3faacd6e640c6a9b3e4fa",
-    "firma": "Jr+7YZOaBBHUFA04Oy/+k40nHE6kWzKp3D5MgOzJHAQYWr+O2xaYeNm2nYII5+BoTnuXGM2K81TMdMTqZwyWCQ=="
+    "size": 49269760,
+    "sha256": "faa94dc751f23c27cdf7c349db8c917fd3768e9f4e605d99f82407cdb7fe05f7",
+    "firma": "VXQGLtSblGfcefSaNflmczXZ3CRHats9zy/nNFaVau2ydLm7AEyMzMEIAPx7/psMdGwrXbzwzlmstHXGWIcKBw=="
   }
 }
