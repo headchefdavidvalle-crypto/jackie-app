@@ -1,16 +1,16 @@
 {
-  "code": 20,
-  "name": "3.7",
-  "notes": "Verbo ahora son clips a pantalla completa: palabra del día, “No digas / Mejor di” y frases con voz.",
-  "size": 33406076,
-  "sha256": "5d9ba44923d2c78e8cd296a222ca0165cfa0d3a17b659ebb73764e034e6f80c9",
+  "code": 21,
+  "name": "3.8",
+  "notes": "Los mismos libros en el celular y la PC, por tu Wi-Fi. “¿Cómo lo digo mejor?” responde al instante y también por voz.",
+  "size": 33422610,
+  "sha256": "2e67eccd68c7bad2a0ec84bc4b6a8e642e03fe2096e3446a834125c7e2e8d93e",
   "pc": {
-    "code": 20,
-    "name": "3.7",
-    "notes": "Verbo ahora son clips a pantalla completa: palabra del día, “No digas / Mejor di” y frases con voz.",
+    "code": 21,
+    "name": "3.8",
+    "notes": "Los mismos libros en el celular y la PC, por tu Wi-Fi. “¿Cómo lo digo mejor?” responde al instante y también por voz.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49145344,
-    "sha256": "92eb3087ec8ce60109778248ca92c25ce7ee3a9adbc1184185628a5dcf33e0af",
-    "firma": "1ISjTvHprAoRTRoQciaFUiYV/xs83fP8JXQ9B8eebB8ZwOghRkCAdBjpFlR3xP9speGT6wByaCiQSZFgsA/NBw=="
+    "size": 49265152,
+    "sha256": "82afb9091710c282e6a70b5dd3992f180937ceda941160e92a85f770522513a3",
+    "firma": "fI0L9ixQsf34TgXEx6HYqZueK4TWtgxq7rMZtlfZTifRL1z2Dahp5aeCiVZPooM953PB7cB72deaK2RmPC2qDA=="
   }
 }
