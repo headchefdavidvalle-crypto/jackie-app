@@ -1,16 +1,16 @@
 {
-  "code": 17,
-  "name": "3.4",
-  "notes": "Corregido: ya no vuelve a ordenar todo ni se cierran los menús mientras la usas.",
-  "size": 33363703,
-  "sha256": "c294bb28382664c7f83e42ceee717afb85ca9716679b57b6c4d1d2b7ba724b3e",
+  "code": 18,
+  "name": "3.5",
+  "notes": "Música solo de la app. Is This Love se carga una vez o se oye en YouTube o Spotify.",
+  "size": 33355511,
+  "sha256": "3687c5d4da9a17a425609485a34a31b97dbc5a151886f395746ecb27599e23ba",
   "pc": {
-    "code": 17,
-    "name": "3.4",
-    "notes": "Corregido: ya no vuelve a ordenar todo ni se cierran los menús mientras la usas.",
+    "code": 18,
+    "name": "3.5",
+    "notes": "Música solo de la app. Is This Love se carga una vez o se oye en YouTube o Spotify.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49266688,
-    "sha256": "b44f0fe81a83301e630736f5544272cf9f61002f5db3257a931f8bf4cc28c6c5",
-    "firma": "OXUWNW3B1O0EjHOp2EvFRQdip7Amlha1yvIu633j6eEjWYQkOV+PjUMXSzTIIoT4FMkrvq+IgYkGNQHj0omsBw=="
+    "size": 49094656,
+    "sha256": "90a80c03e9bd238b726a082f233469e6724cc10202159bc028514db340584899",
+    "firma": "wuNoZqHzBTFK9AVQD7rhTbimFoifJcCTZLbbEHBea+GNLf1ZkBCwmHbpQ99TtGQZZ2B0ibgyf1drGl1rD5wXDA=="
   }
 }
