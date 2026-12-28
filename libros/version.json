@@ -1,16 +1,16 @@
 {
-  "code": 21,
-  "name": "3.8",
-  "notes": "Los mismos libros en el celular y la PC, por tu Wi-Fi. “¿Cómo lo digo mejor?” responde al instante y también por voz.",
-  "size": 33422610,
-  "sha256": "2e67eccd68c7bad2a0ec84bc4b6a8e642e03fe2096e3446a834125c7e2e8d93e",
+  "code": 22,
+  "name": "3.9",
+  "notes": "Verbo: más de mil clips al azar que pasan solos, juegos, pinturas y música. Y librera de pantalla completa.",
+  "size": 40941822,
+  "sha256": "a470f37b8095981cd7908ddb361e00cc0bd3a375152f89b40785a4c9bb1f691d",
   "pc": {
-    "code": 21,
-    "name": "3.8",
-    "notes": "Los mismos libros en el celular y la PC, por tu Wi-Fi. “¿Cómo lo digo mejor?” responde al instante y también por voz.",
+    "code": 22,
+    "name": "3.9",
+    "notes": "Verbo: más de mil clips al azar que pasan solos, juegos, pinturas y música. Y librera de pantalla completa.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49265152,
-    "sha256": "82afb9091710c282e6a70b5dd3992f180937ceda941160e92a85f770522513a3",
-    "firma": "fI0L9ixQsf34TgXEx6HYqZueK4TWtgxq7rMZtlfZTifRL1z2Dahp5aeCiVZPooM953PB7cB72deaK2RmPC2qDA=="
+    "size": 56212992,
+    "sha256": "a895271625028bc310eb0a0677ad1002ee4c84be0df13dd219a2028bd7d0db3e",
+    "firma": "ESRp2qXO0HzpE72kzZlCQVzVPGXVzf/9a7827T3UIX5FyPOCNDBop6FGIREfV6w1Vhg5gFwMvg5rlMCuG4E8AA=="
   }
 }
