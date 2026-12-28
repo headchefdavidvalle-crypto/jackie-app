@@ -1,16 +1,16 @@
 {
-  "code": 22,
-  "name": "3.9",
-  "notes": "Verbo: más de mil clips al azar que pasan solos, juegos, pinturas y música. Y librera de pantalla completa.",
-  "size": 40941822,
-  "sha256": "a470f37b8095981cd7908ddb361e00cc0bd3a375152f89b40785a4c9bb1f691d",
+  "code": 23,
+  "name": "4.0",
+  "notes": "Biblia: elige libro, capítulo y versículo, y toca las palabras difíciles para entenderlas sin salir de la lectura. En la PC, botones para pasar página.",
+  "size": 40970566,
+  "sha256": "0c6dd4e576a7ff7a2459dcdb3f920ec0d567b84cdb49faeabe19663dcb8e0a01",
   "pc": {
-    "code": 22,
-    "name": "3.9",
-    "notes": "Verbo: más de mil clips al azar que pasan solos, juegos, pinturas y música. Y librera de pantalla completa.",
+    "code": 23,
+    "name": "4.0",
+    "notes": "Biblia: elige libro, capítulo y versículo, y toca las palabras difíciles para entenderlas sin salir de la lectura. En la PC, botones para pasar página.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 56212992,
-    "sha256": "a895271625028bc310eb0a0677ad1002ee4c84be0df13dd219a2028bd7d0db3e",
-    "firma": "ESRp2qXO0HzpE72kzZlCQVzVPGXVzf/9a7827T3UIX5FyPOCNDBop6FGIREfV6w1Vhg5gFwMvg5rlMCuG4E8AA=="
+    "size": 56244736,
+    "sha256": "934992b95ef2091d62eee52d9fe41791b373942fb963fcbb88bebd7fe5d43c76",
+    "firma": "1aIJg0u7GCl/K34oKU1sFJrtzBp7zOaejN5I7AbG8Cnz3fB3wIBm0VBiZl0sG/OmuDlS4bByePHYFiq98EG7Dw=="
   }
 }
