@@ -24,3 +24,5 @@ Para actualizar: dentro de la app, **Ajustes > Actualizaciones**. Los libros y l
 Diccionario: definiciones del [Wikcionario](https://es.wiktionary.org), extraídas con Wiktextract / kaikki.org y resumidas, licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 Canciones originales de la app. Piano: Salamander Grand Piano V3, de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Otros instrumentos: FluidR3 GM (MIT).
+
+Fotos de las canciones, de [Unsplash](https://unsplash.com/license): [Boris Baldinger](https://unsplash.com/photos/eUFfY6cwjSU), [Petar Avramoski](https://unsplash.com/photos/iCvQR6sOb94), [Jakob Rosen](https://unsplash.com/photos/WjsU0EL-OWU), [Roman Kraft](https://unsplash.com/photos/7sPg5OLfExc), [Caleb Santos](https://unsplash.com/photos/vo487IOu-2U), [Max Bender](https://unsplash.com/photos/1YHXFeOYpN0).

@@ -1,16 +1,16 @@
 {
- "code": 10,
- "name": "2.7",
- "notes": "Seis canciones para sentir y una entrada nueva.",
- "size": 26952103,
- "sha256": "c395598fb0a7bd0d9a76b2184df3d82ea4beece4e82a1e5ef609d4d7391e5075",
+ "code": 11,
+ "name": "2.8",
+ "notes": "Portadas nuevas para las canciones.",
+ "size": 27345319,
+ "sha256": "b3eb3cbfbcb376d31b403026e8e3eb56e7cb5eb2772591b0644659ae01584389",
  "pc": {
-  "code": 10,
-  "name": "2.7",
-  "notes": "Seis canciones para sentir y una entrada nueva.",
+  "code": 11,
+  "name": "2.8",
+  "notes": "Portadas nuevas para las canciones.",
   "file": "My_Kindle_App_para_Windows.exe",
-  "size": 42827264,
-  "sha256": "1d44b71fd9081e5f0f6bc886df5474641a7caeb21afc9a4517a41b6cd5c86a01",
-  "firma": "PDBaCJCLjynEIc7auqqWZj1O4Og/zeZeVBKgfqoKtuH/EJ/2GRYmzEpaZAbq5fNvG6rSoFf83qC6oPROeLnxCQ=="
+  "size": 43221504,
+  "sha256": "23f82cdc43c1367740bde65d0fcc4a7b2a07d62037c76b960108709e57a38ebd",
+  "firma": "zdVwIv+ND42YluenbRtXDgT7y83u5kSSFVHCtRovr2/EqxpDAR7DW772IirPxEmQSjCkK8AiAjEfjTL+upKlDA=="
  }
 }
