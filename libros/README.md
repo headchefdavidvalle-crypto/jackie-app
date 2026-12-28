@@ -4,12 +4,20 @@
 
 Creado para Jaquie.
 
-## [Descargar la app](https://github.com/headchefdavidvalle-crypto/jackie-app/raw/main/libros/My_Kindle_App.apk)
+## Celular: [descargar la app](https://github.com/headchefdavidvalle-crypto/jackie-app/raw/main/libros/My_Kindle_App.apk)
 
 1. Toca **Descargar la app** desde el teléfono.
 2. Abre el archivo descargado.
 3. Si Android lo pide, permite instalar apps desde el navegador.
 4. Toca **Instalar**.
+
+## Laptop con Windows: [descargar el programa](https://github.com/headchefdavidvalle-crypto/jackie-app/raw/main/libros/My_Kindle_App_para_Windows.exe)
+
+1. Haz clic en **descargar el programa** desde la laptop.
+2. Abre el archivo descargado. Se instala solo y deja su ícono en el escritorio.
+3. Windows avisará que no conoce al autor, porque es una app hecha en casa. Toca **Más información** y luego **Ejecutar de todas formas**.
+
+Para llevar la biblioteca del celular a la laptop: en el celular, **Ajustes > Guardar una copia**. Pásala a la laptop y suéltala sobre la ventana de la app.
 
 Para actualizar: dentro de la app, **Ajustes > Actualizaciones**. Los libros y las notas se conservan.
 

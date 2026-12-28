@@ -1,7 +1,16 @@
 {
- "code": 8,
- "name": "2.5",
- "notes": "10 libros de regalo, completos y gratis",
- "size": 18484577,
- "sha256": "e96c337c07cb7f0a8156612a7400ff25affb5a30b62db91f94c8ec85f024147f"
+ "code": 9,
+ "name": "2.6",
+ "notes": "Entrada animada y copia de tu biblioteca para pasarla a la laptop.",
+ "size": 18546279,
+ "sha256": "0e92def5cc7b648b90a10897fd0531b4944ae58904238ad29a3542e97971cde9",
+ "pc": {
+  "code": 9,
+  "name": "2.6",
+  "notes": "Primera versión para laptop.",
+  "file": "My_Kindle_App_para_Windows.exe",
+  "size": 34554880,
+  "sha256": "09465334e6d88625779b9ca2eb26f3c6fb8801704bdf69ca22c035be822a871b",
+  "firma": "bgrkpoZ2sqLbvkos8YhPKMBNKLBWauWLrKOP6DycMSJY2QaWXzfcUXRgd6kgllB63cO4189hmsv9zl1lDs9tCQ=="
+ }
 }
