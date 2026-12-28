@@ -1,16 +1,16 @@
 {
-  "code": 23,
-  "name": "4.0",
-  "notes": "Biblia: elige libro, capítulo y versículo, y toca las palabras difíciles para entenderlas sin salir de la lectura. En la PC, botones para pasar página.",
-  "size": 40970566,
-  "sha256": "0c6dd4e576a7ff7a2459dcdb3f920ec0d567b84cdb49faeabe19663dcb8e0a01",
+  "code": 24,
+  "name": "4.1",
+  "notes": "Recetarios con vista propia: fotos grandes, ingredientes que se marcan y pasos numerados. Botones de zoom al leer. Y ya puedes eliminar libros, uno o varios, con todo y archivo.",
+  "size": 40991245,
+  "sha256": "91ae5ba5735184f2362185f6b08e99a31ed2b9ba8cdbf52bc7adf81d349ad364",
   "pc": {
-    "code": 23,
-    "name": "4.0",
-    "notes": "Biblia: elige libro, capítulo y versículo, y toca las palabras difíciles para entenderlas sin salir de la lectura. En la PC, botones para pasar página.",
+    "code": 24,
+    "name": "4.1",
+    "notes": "Recetarios con vista propia: fotos grandes, ingredientes que se marcan y pasos numerados. Botones de zoom al leer. Y ya puedes eliminar libros, uno o varios, con todo y archivo.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 56244736,
-    "sha256": "934992b95ef2091d62eee52d9fe41791b373942fb963fcbb88bebd7fe5d43c76",
-    "firma": "1aIJg0u7GCl/K34oKU1sFJrtzBp7zOaejN5I7AbG8Cnz3fB3wIBm0VBiZl0sG/OmuDlS4bByePHYFiq98EG7Dw=="
+    "size": 56268800,
+    "sha256": "a17ac57e83e366f827738769c154c892a997fd7c000075843e1b307bcb122519",
+    "firma": "h9o3BAQKmWTlABxL8I2q7z2VRnNW2DKuyR4ppFBI54uRdY0y6wGwVvgTEvj35s9xwXk+vQUJHZkjUG7EpwC8Ag=="
   }
 }
