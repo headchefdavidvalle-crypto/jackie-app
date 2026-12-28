@@ -1,16 +1,16 @@
 {
-  "code": 16,
-  "name": "3.3",
-  "notes": "Is This Love en Para sentir, con su portada. La entrada ya no lleva música.",
-  "size": 33359607,
-  "sha256": "a740560e1b0b19405f51e3a8c2b9874431a9b6f08af872f91e45902715fdb151",
+  "code": 17,
+  "name": "3.4",
+  "notes": "Corregido: ya no vuelve a ordenar todo ni se cierran los menús mientras la usas.",
+  "size": 33363703,
+  "sha256": "c294bb28382664c7f83e42ceee717afb85ca9716679b57b6c4d1d2b7ba724b3e",
   "pc": {
-    "code": 16,
-    "name": "3.3",
-    "notes": "Is This Love en Para sentir, con su portada. La entrada ya no lleva música.",
+    "code": 17,
+    "name": "3.4",
+    "notes": "Corregido: ya no vuelve a ordenar todo ni se cierran los menús mientras la usas.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49265664,
-    "sha256": "7a226c6d70e6d337f6533d31a3b73b302d95b3b455e2184ed8afa51e2659c483",
-    "firma": "5kQYIPiWZgevv2E+ANCJS1T+tNBQWm5L1Albt+LidkVSrWVaVML8yrtOdwjOZU0yC3xy8EZ0uJlpaNCuyYczDw=="
+    "size": 49266688,
+    "sha256": "b44f0fe81a83301e630736f5544272cf9f61002f5db3257a931f8bf4cc28c6c5",
+    "firma": "OXUWNW3B1O0EjHOp2EvFRQdip7Amlha1yvIu633j6eEjWYQkOV+PjUMXSzTIIoT4FMkrvq+IgYkGNQHj0omsBw=="
   }
 }
