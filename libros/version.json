@@ -1,16 +1,16 @@
 {
-  "code": 13,
-  "name": "3.0",
-  "notes": "Nuevo apartado Biblia: cinco ediciones, notas para ti, concordancia, planes y un mensaje cada día a las 10. Y una entrada nueva.",
-  "size": 33359540,
-  "sha256": "31fdf59170e1ea0f6a0655a048170dc0eee4e6bb4331479a0e9fb834f07fdc31",
+  "code": 14,
+  "name": "3.1",
+  "notes": "Nuestra canción: suena al abrir la app, desde la copia que tengas guardada.",
+  "size": 33363703,
+  "sha256": "0a072223852d2495d63640dacffb9a231b2b39df8d0843fd35753c876b761dac",
   "pc": {
-    "code": 13,
-    "name": "3.0",
-    "notes": "Nuevo apartado Biblia: cinco ediciones, notas para ti, concordancia, planes y un mensaje cada día a las 10. Y una entrada nueva.",
+    "code": 14,
+    "name": "3.1",
+    "notes": "Nuestra canción: suena al abrir la app, desde la copia que tengas guardada.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49264640,
-    "sha256": "eac506901717287b9ce41ce3d61e5b7dce5d648e069fa484127ff647be369ed3",
-    "firma": "CbViw1XO6ncAOyzPZzXJX7aNytyOAwgroqaS5v9tWHYifUwAIWMMISvk7ARpDPH3GQ8m5MoE8T4IqVYmUZSuDA=="
+    "size": 49269248,
+    "sha256": "198df2bf53cdf631e892bd0b6a4274f6b0b1a28238e3faacd6e640c6a9b3e4fa",
+    "firma": "Jr+7YZOaBBHUFA04Oy/+k40nHE6kWzKp3D5MgOzJHAQYWr+O2xaYeNm2nYII5+BoTnuXGM2K81TMdMTqZwyWCQ=="
   }
 }
