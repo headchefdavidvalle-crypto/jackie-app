@@ -1,16 +1,16 @@
 {
-  "code": 15,
-  "name": "3.2",
-  "notes": "Nuestra canción se reconoce sola y suena desde el coro.",
-  "size": 33363703,
-  "sha256": "6be858b90fd2c86669b90016c47d53c9016765ee5b7b05cf8287b08897391694",
+  "code": 16,
+  "name": "3.3",
+  "notes": "Is This Love en Para sentir, con su portada. La entrada ya no lleva música.",
+  "size": 33359607,
+  "sha256": "a740560e1b0b19405f51e3a8c2b9874431a9b6f08af872f91e45902715fdb151",
   "pc": {
-    "code": 15,
-    "name": "3.2",
-    "notes": "Nuestra canción se reconoce sola y suena desde el coro.",
+    "code": 16,
+    "name": "3.3",
+    "notes": "Is This Love en Para sentir, con su portada. La entrada ya no lleva música.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 49269760,
-    "sha256": "faa94dc751f23c27cdf7c349db8c917fd3768e9f4e605d99f82407cdb7fe05f7",
-    "firma": "VXQGLtSblGfcefSaNflmczXZ3CRHats9zy/nNFaVau2ydLm7AEyMzMEIAPx7/psMdGwrXbzwzlmstHXGWIcKBw=="
+    "size": 49265664,
+    "sha256": "7a226c6d70e6d337f6533d31a3b73b302d95b3b455e2184ed8afa51e2659c483",
+    "firma": "5kQYIPiWZgevv2E+ANCJS1T+tNBQWm5L1Albt+LidkVSrWVaVML8yrtOdwjOZU0yC3xy8EZ0uJlpaNCuyYczDw=="
   }
 }
