@@ -22,3 +22,5 @@ Para llevar la biblioteca del celular a la laptop: en el celular, **Ajustes > Gu
 Para actualizar: dentro de la app, **Ajustes > Actualizaciones**. Los libros y las notas se conservan.
 
 Diccionario: definiciones del [Wikcionario](https://es.wiktionary.org), extraídas con Wiktextract / kaikki.org y resumidas, licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
+
+Canciones originales de la app. Piano: Salamander Grand Piano V3, de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Otros instrumentos: FluidR3 GM (MIT).

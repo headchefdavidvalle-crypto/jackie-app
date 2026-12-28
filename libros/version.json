@@ -1,16 +1,16 @@
 {
- "code": 9,
- "name": "2.6",
- "notes": "Entrada animada y copia de tu biblioteca para pasarla a la laptop.",
- "size": 18546279,
- "sha256": "0e92def5cc7b648b90a10897fd0531b4944ae58904238ad29a3542e97971cde9",
+ "code": 10,
+ "name": "2.7",
+ "notes": "Seis canciones para sentir y una entrada nueva.",
+ "size": 26952103,
+ "sha256": "c395598fb0a7bd0d9a76b2184df3d82ea4beece4e82a1e5ef609d4d7391e5075",
  "pc": {
-  "code": 9,
-  "name": "2.6",
-  "notes": "Primera versión para laptop.",
+  "code": 10,
+  "name": "2.7",
+  "notes": "Seis canciones para sentir y una entrada nueva.",
   "file": "My_Kindle_App_para_Windows.exe",
-  "size": 34554880,
-  "sha256": "09465334e6d88625779b9ca2eb26f3c6fb8801704bdf69ca22c035be822a871b",
-  "firma": "bgrkpoZ2sqLbvkos8YhPKMBNKLBWauWLrKOP6DycMSJY2QaWXzfcUXRgd6kgllB63cO4189hmsv9zl1lDs9tCQ=="
+  "size": 42827264,
+  "sha256": "1d44b71fd9081e5f0f6bc886df5474641a7caeb21afc9a4517a41b6cd5c86a01",
+  "firma": "PDBaCJCLjynEIc7auqqWZj1O4Og/zeZeVBKgfqoKtuH/EJ/2GRYmzEpaZAbq5fNvG6rSoFf83qC6oPROeLnxCQ=="
  }
 }
