@@ -1,16 +1,16 @@
 {
-  "code": 12,
-  "name": "2.9",
-  "notes": "Nueva entrada elegante: un libro real que se enciende en la penumbra, con polvo dorado y tu nombre.",
-  "size": 27398705,
-  "sha256": "86a47c83e421736393d47d2f75b9aa2f84208457636c9ebd9149c968c85ed811",
+  "code": 13,
+  "name": "3.0",
+  "notes": "Nuevo apartado Biblia: cinco ediciones, notas para ti, concordancia, planes y un mensaje cada día a las 10. Y una entrada nueva.",
+  "size": 33359540,
+  "sha256": "31fdf59170e1ea0f6a0655a048170dc0eee4e6bb4331479a0e9fb834f07fdc31",
   "pc": {
-    "code": 12,
-    "name": "2.9",
-    "notes": "Nueva entrada elegante: un libro real que se enciende en la penumbra, con polvo dorado y tu nombre.",
+    "code": 13,
+    "name": "3.0",
+    "notes": "Nuevo apartado Biblia: cinco ediciones, notas para ti, concordancia, planes y un mensaje cada día a las 10. Y una entrada nueva.",
     "file": "My_Kindle_App_para_Windows.exe",
-    "size": 43272704,
-    "sha256": "191126e74530c86fee749613db05b6470f61173000fef3693366e3c8fdab8886",
-    "firma": "3QcGzOdswB//iwOjNZrddWqKfi98bNoAnWNcD8/ghIQqgfo9xWRpqJelRAMsu+1agXemfi5f664LoT0Ea4QJBw=="
+    "size": 49264640,
+    "sha256": "eac506901717287b9ce41ce3d61e5b7dce5d648e069fa484127ff647be369ed3",
+    "firma": "CbViw1XO6ncAOyzPZzXJX7aNytyOAwgroqaS5v9tWHYifUwAIWMMISvk7ARpDPH3GQ8m5MoE8T4IqVYmUZSuDA=="
   }
 }

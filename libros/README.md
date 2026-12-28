@@ -25,4 +25,11 @@ Diccionario: definiciones del [Wikcionario](https://es.wiktionary.org), extraíd
 
 Canciones originales de la app. Piano: Salamander Grand Piano V3, de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Otros instrumentos: FluidR3 GM (MIT).
 
-Fotos de las canciones, de [Unsplash](https://unsplash.com/license): [Boris Baldinger](https://unsplash.com/photos/eUFfY6cwjSU), [Petar Avramoski](https://unsplash.com/photos/iCvQR6sOb94), [Jakob Rosen](https://unsplash.com/photos/WjsU0EL-OWU), [Roman Kraft](https://unsplash.com/photos/7sPg5OLfExc), [Caleb Santos](https://unsplash.com/photos/vo487IOu-2U), [Max Bender](https://unsplash.com/photos/1YHXFeOYpN0). Libro de la entrada: [Puru Raj](https://unsplash.com/photos/jLZyur5-7D0).
+Fotos de las canciones, de [Unsplash](https://unsplash.com/license): [Boris Baldinger](https://unsplash.com/photos/eUFfY6cwjSU), [Petar Avramoski](https://unsplash.com/photos/iCvQR6sOb94), [Jakob Rosen](https://unsplash.com/photos/WjsU0EL-OWU), [Roman Kraft](https://unsplash.com/photos/7sPg5OLfExc), [Caleb Santos](https://unsplash.com/photos/vo487IOu-2U), [Max Bender](https://unsplash.com/photos/1YHXFeOYpN0). Foto de la entrada: [Asal Lotfi](https://unsplash.com/photos/8ePZbdxnpi0). Portadas de las Biblias: [flores, mar, cuero, olivo y dunas](https://unsplash.com/license), también de Unsplash.
+
+Biblias incluidas, tomadas de [eBible.org](https://ebible.org) y [open-bibles](https://github.com/seven1m/open-bibles), con su texto sin cambios:
+- Versión Biblia Libre, © Jonathan Gallagher y Shelly Barrios de Avila, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). También es el texto de la Biblia de la mujer; sus notas y planes son propios de esta app.
+- Palabra de Dios para ti, © 2020 Asociación Bíblica Latinoamericana, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- La Biblia en Español Sencillo, © 2018 AudioBiblia.org / Irma Flores, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Reina-Valera 1909, dominio público. Solo se pasó a minúsculas la primera palabra de cada capítulo.
+- Versículos relacionados: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.
