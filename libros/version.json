@@ -1,16 +1,16 @@
 {
- "code": 11,
- "name": "2.8",
- "notes": "Portadas nuevas para las canciones.",
- "size": 27345319,
- "sha256": "b3eb3cbfbcb376d31b403026e8e3eb56e7cb5eb2772591b0644659ae01584389",
- "pc": {
-  "code": 11,
-  "name": "2.8",
-  "notes": "Portadas nuevas para las canciones.",
-  "file": "My_Kindle_App_para_Windows.exe",
-  "size": 43221504,
-  "sha256": "23f82cdc43c1367740bde65d0fcc4a7b2a07d62037c76b960108709e57a38ebd",
-  "firma": "zdVwIv+ND42YluenbRtXDgT7y83u5kSSFVHCtRovr2/EqxpDAR7DW772IirPxEmQSjCkK8AiAjEfjTL+upKlDA=="
- }
+  "code": 12,
+  "name": "2.9",
+  "notes": "Nueva entrada elegante: un libro real que se enciende en la penumbra, con polvo dorado y tu nombre.",
+  "size": 27398705,
+  "sha256": "86a47c83e421736393d47d2f75b9aa2f84208457636c9ebd9149c968c85ed811",
+  "pc": {
+    "code": 12,
+    "name": "2.9",
+    "notes": "Nueva entrada elegante: un libro real que se enciende en la penumbra, con polvo dorado y tu nombre.",
+    "file": "My_Kindle_App_para_Windows.exe",
+    "size": 43272704,
+    "sha256": "191126e74530c86fee749613db05b6470f61173000fef3693366e3c8fdab8886",
+    "firma": "3QcGzOdswB//iwOjNZrddWqKfi98bNoAnWNcD8/ghIQqgfo9xWRpqJelRAMsu+1agXemfi5f664LoT0Ea4QJBw=="
+  }
 }
